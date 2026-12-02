@@ -3025,7 +3025,7 @@ function odbSec(t,b){
 function odbPro(px){px=px||"";const L=(MYEV||[]).filter(e=>e.status==="published"||e.status==="pending");if(!L.length)return`<div class="odpro"><h3 class="odh3">⚙️ Outils pro</h3><p class="odsm">Aucun événement sur le compte <b>${esc(myEmail()||"connecté")}</b>. Connectez-vous avec l'adresse e-mail utilisée pour créer votre événement : les 10 outils (rappels, parrainage, tirage, sponsors, billets…) apparaîtront ici.</p></div>`;
  const B=odbTools();
  return `<div class="odpro"><h3 class="odh3">⚙️ Outils pro</h3>${L.length>1?`<select id="odpe${px}" class="odpe">${L.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join("")}</select>`:`<input type="hidden" id="odpe${px}" value="${L[0].id}">`}<div class="odpg">${B.map(b=>`<button class="odpb" onclick="odbPro2('${b[2]}','${px}')"><i>${b[0]}</i><span>${b[1]}</span></button>`).join("")}</div></div>`}
-function odbTools(){return [["🧑‍💼","Billets en espèces pour les vendeurs","paper"],["🚪","Entrée / scanner","door"],["🏪","Caisse à la porte","pos"],["💰","Remise de caisse","cash"],["🧾","Journal des ventes","ventes"],["📊","Statistiques","stat"],...(role==="admin"?[["🎟️","Billets & stock (ajouter des billets)","tix"],["🔥","Dernière minute","tix"]]:[]),["✨","Options des billets (badges, groupe, avantages)","tkx"],["🎁","Packs (2 billets pour moins cher)","packs"],["🏷️","Codes promo","promo"],["🤝","Ambassadeurs","amb"],["🎁","Invités","inv"],["📺","Direct","live"],["📣","Annonce","news"],["📣","Message groupé","msg"],["💬","Rappels WhatsApp","rem"],["📍","Position GPS","geo"],["🏆","Meilleurs vendeurs","lead"],["🎰","Tirage au sort","draw"],["🎯","Défi pour spectateurs","chal"],["🎁","Parrainage","ref"],["🎫","Pass saison","pass"],["🏷️","Sponsors & plan d'accès","spons"],["🎁","Billets cadeaux","gift"],["📢","Annulation","ann"]]}
+function odbTools(){return [["🧑‍💼","Billets en espèces pour les vendeurs","paper"],["🚪","Entrée / scanner","door"],["🏪","Caisse à la porte","pos"],["💰","Remise de caisse","cash"],["🧾","Journal des ventes","ventes"],["📊","Statistiques","stat"],...(role==="admin"?[["🎟️","Billets & stock (ajouter des billets)","tix"],["🔥","Dernière minute","tix"],["🎬","Vidéos sponsorisées (supprimer)","svid"]]:[]),["✨","Options des billets (badges, groupe, avantages)","tkx"],["🎁","Packs (2 billets pour moins cher)","packs"],["🏷️","Codes promo","promo"],["🤝","Ambassadeurs","amb"],["🎁","Invités","inv"],["📺","Direct","live"],["📣","Annonce","news"],["📣","Message groupé","msg"],["💬","Rappels WhatsApp","rem"],["📍","Position GPS","geo"],["🏆","Meilleurs vendeurs","lead"],["🎰","Tirage au sort","draw"],["🎯","Défi / question / devinette","chal"],["🎁","Parrainage","ref"],["🎫","Pass saison","pass"],["🏷️","Sponsors & plan d'accès","spons"],["🍽️","Commandes nourriture & boissons","food"],["🎁","Billets cadeaux","gift"],["📢","Annulation","ann"]]}
 window.odbMenu=function(){const m=$("odmenu");if(m){m.remove();return}const t=document.querySelector("#odb .odt")||document.querySelector(".odw .odt");if(!t)return;t.insertAdjacentHTML("afterend",`<div id="odmenu" class="odpro" style="margin:0 0 14px"><h3 class="odh3">☰ Outils pro &amp; gestion pro</h3><div class="odpg">${odbTools().map(b=>`<button class="odpb" onclick="odbMenu();odbPro2('${b[2]}','')"><i>${b[0]}</i><span>${b[1]}</span></button>`).join("")}</div></div>`)};
 function odbPro2(tab,px){const eid=($("odpe"+(px||""))||{}).value||((MYEV||[])[0]||{}).id,e=(MYEV||[]).find(x=>x.id===eid);if(!e)return;
  if(tab==="gift"){odbClose();location.hash="#event/"+evUrlKey(e);setTimeout(()=>toast("🎁 Sur le formulaire d'achat, cochez « C'est un cadeau »"),1200);return}
@@ -4073,14 +4073,14 @@ window.p5Copy=copy;
 const _myobs=new MutationObserver(()=>{const m=$("myev");if(!m||$("p5gp"))return;const b=m.querySelector('button[onclick="odbOpen()"]');if(b&&0)b.insertAdjacentHTML("afterend","")});
 const _mv=$("myev");if(_mv)_myobs.observe(_mv,{childList:true,subtree:true});
 let CUR="",TAB="door";
-const TABS=[["tix","🎟️ Billets & stock"],["tkx","✨ Options billets"],["packs","🎁 Packs"],["promo","🏷️ Codes promo"],["door","🚪 Entrée"],["amb","🤝 Ambassadeurs"],["inv","🎁 Invités"],["invo","✉️ Invitation"],["inst","📆 Versements"],["live","📺 Direct"],["news","📣 Annonce"],["ventes","🧾 Journal des ventes"],["msg","📣 Message groupé"],["geo","📍 Position GPS"],["comm","💼 Commissions"],["stat","📊 Stats"],["rem","Rappels"],["lead","🏆 Meilleurs vendeurs"],["draw","🎰 Tirage au sort"],["chal","🎯 Défi pour spectateurs"],["ref","🎁 Parrainage"],["pass","🎫 Pass saison"],["spons","🏷️ Sponsors & accès"],["paper","🧑‍💼 Vendeurs"],["pos","🏪 Caisse porte"],["cash","💰 Remise de caisse"],["ann","📢 Annulation"]];
+const TABS=[["tix","🎟️ Billets & stock"],["tkx","✨ Options billets"],["packs","🎁 Packs"],["promo","🏷️ Codes promo"],["door","🚪 Entrée"],["amb","🤝 Ambassadeurs"],["inv","🎁 Invités"],["invo","✉️ Invitation"],["inst","📆 Versements"],["live","📺 Direct"],["news","📣 Annonce"],["ventes","🧾 Journal des ventes"],["msg","📣 Message groupé"],["geo","📍 Position GPS"],["comm","💼 Commissions"],["stat","📊 Stats"],["rem","Rappels"],["lead","🏆 Meilleurs vendeurs"],["draw","🎰 Tirage au sort"],["chal","🎯 Défi pour spectateurs"],["ref","🎁 Parrainage"],["pass","🎫 Pass saison"],["spons","🏷️ Sponsors & accès"],["food","🍽️ Commandes en salle"],["svid","🎬 Vidéos sponsorisées"],["paper","🧑‍💼 Vendeurs"],["pos","🏪 Caisse porte"],["cash","💰 Remise de caisse"],["ann","📢 Annulation"]];
 window.p5Manage=async function(tab,eid){if(typeof tab==="string"&&TABS.some(t=>t[0]===tab))TAB=tab;if(typeof eid==="string"&&eid)CUR=eid;let ov=$("p5m");if(!ov){ov=document.createElement("div");ov.id="p5m";ov.className="p5ov";document.body.appendChild(ov)}ov.style.zIndex=window.ODB?"10000":"";ov.style.display="block";document.body.style.overflow="hidden";
  if(!MYEV||!MYEV.length){try{await loadMine()}catch(x){}}
  const L=(MYEV||[]).filter(e=>e.status==="published"||e.status==="pending");
  if(!L.length){ov.innerHTML='<button class="btn" onclick="p5Close()">← Retour</button><h2 style="margin-top:12px">⚙️ Gestion pro</h2><p class="sm">Publiez d\'abord un événement pour accéder aux outils pro.</p>';return}
  if(!CUR||!L.find(e=>e.id===CUR))CUR=L[0].id;draw(L)};
 window.p5Close=()=>{const o=$("p5m");if(o)o.style.display="none";document.body.style.overflow=""};
-function draw(L){const ov=$("p5m");ov.innerHTML=`<button class="btn" onclick="p5Close()">← Retour</button><h2 style="margin-top:12px">⚙️ Gestion pro</h2><select id="p5ev" onchange="p5Pick(this.value)">${L.map(e=>`<option value="${e.id}" ${e.id===CUR?"selected":""}>${esc(e.title)}${e.status==="pending"?" (en attente)":""}</option>`).join("")}</select><div class="p5tb">${TABS.filter(t=>!["inst","comm"].includes(t[0])||role==="admin").map(t=>`<button class="${TAB===t[0]?"on":""}" onclick="p5Tab('${t[0]}')">${t[1]}</button>`).join("")}</div><div id="p5b"><p class="sm">⏳</p></div>`;try{const on=ov.querySelector(".p5tb .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}catch(x){}load()}
+function draw(L){const ov=$("p5m");ov.innerHTML=`<button class="btn" onclick="p5Close()">← Retour</button><h2 style="margin-top:12px">⚙️ Gestion pro</h2><select id="p5ev" onchange="p5Pick(this.value)">${L.map(e=>`<option value="${e.id}" ${e.id===CUR?"selected":""}>${esc(e.title)}${e.status==="pending"?" (en attente)":""}</option>`).join("")}</select><div class="p5tb">${TABS.filter(t=>!["inst","comm","svid"].includes(t[0])||role==="admin").map(t=>`<button class="${TAB===t[0]?"on":""}" onclick="p5Tab('${t[0]}')">${t[1]}</button>`).join("")}</div><div id="p5b"><p class="sm">⏳</p></div>`;try{const on=ov.querySelector(".p5tb .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}catch(x){}load()}
 window.p5Pick=v=>{CUR=v;load()};window.p5Tab=t=>{TAB=t;document.querySelectorAll(".p5tb button").forEach(b=>b.classList.toggle("on",b.textContent===(TABS.find(x=>x[0]===t)||[])[1]));load()};
 const ev=()=>(MYEV||[]).find(e=>e.id===CUR)||{};window.p5Cur=()=>CUR;window.p5Ev=()=>ev();
 async function load(){const b=$("p5b");if(!b)return;b.innerHTML='<p class="sm">⏳ Chargement…</p>';try{const H9=Object.assign({promo,door,amb,inv,inst,live,news,stat,rem},window.P7T||{});if(typeof H9[TAB]!=="function"){b.innerHTML='<p class="sm">⚠️ Cet outil n\'est pas chargé. Tirez la page vers le bas pour la recharger, ou ouvrez le site avec ?v=23 à la fin de l\'adresse.</p>';return}await H9[TAB](b)}catch(x){b.innerHTML=(navigator.onLine===false||/load failed|failed to fetch|network/i.test((x&&x.message)||""))?'<p class="sm">📡 Pas de connexion internet. Désactivez le mode avion ou reconnectez-vous, puis rouvrez cet onglet.</p>':'<p class="sm">❌ '+esc(x.message||"Erreur de chargement")+' (le SQL 21-fonctions-pro.sql est-il installé ?)</p>'}}
@@ -4571,7 +4571,7 @@ function cdNext(){let best=null;const now=Date.now();let L=[];try{L=allEvents()}
  L.forEach(it=>{if(it.country&&typeof cty!=="undefined"&&cty!=="ALL"&&it.country!==cty)return;let ds=[];const db=(typeof DBEV!=="undefined"?DBEV:[]).find(x=>x.id===it.id);if(db){try{ds=evDates(db).map(Number)}catch(x){}}if(!ds.length&&it.ts)ds=[+new Date(it.ts)];ds.filter(t=>t>now).forEach(t=>{if(!best||t<best.t)best={t,title:it.title,href:it.href}})});return best}
 function cdTick(){const w=$("cdw");if(!w)return;if(!CDT||CDT.t<=Date.now())CDT=cdNext();if(!CDT){w.hidden=true;return}
  w.hidden=false;let d=Math.max(0,Math.floor((CDT.t-Date.now())/1000));const D=Math.floor(d/86400);d%=86400;const H=Math.floor(d/3600);d%=3600;const M=Math.floor(d/60),S=d%60,p=n=>String(n).padStart(2,"0");
- $("cdD").textContent=D>99?D:p(D);$("cdH").textContent=p(H);$("cdM").textContent=p(M);$("cdS").textContent=p(S);if($("cdn").textContent!==CDT.title)$("cdn").textContent=CDT.title;w.onclick=()=>{try{(new Function(CDT.href))()}catch(x){}}}
+ $("cdD").textContent=D>99?D:p(D);$("cdH").textContent=p(H);$("cdM").textContent=p(M);$("cdS").textContent=p(S);if($("cdn").textContent!==CDT.title)$("cdn").textContent=CDT.title;w.onclick=()=>{try{const m=/^nav\('([\w\-\/]+)'\)$/.exec(String(CDT.href||""));if(m)nav(m[1])}catch(x){}}}
 const _de9=drawEvents;drawEvents=function(){const r=_de9.apply(this,arguments);CDT=null;cdTick();return r};
 setInterval(cdTick,1000);cdTick();
 /* ===== 💰 numéro de réception des paiements en ligne ===== */
@@ -10497,7 +10497,7 @@ addEventListener("online",function(){document.querySelectorAll("img.pic").forEac
  function tabOf(el){
   const id=el.id||"",t=(el.textContent||"").slice(0,160).toLowerCase(),c=el.className||"";
   if(el.classList.contains("top"))return"";
-  if(id==="admtools"||id==="admrpt"||id==="vxCard"||id==="cpCard"||/outils du créateur|voix des sponsors/.test(t))return"tools";
+  if(id==="admtools"||id==="admrpt"||id==="vxCard"||id==="svCard"||id==="cpCard"||/outils du créateur|voix des sponsors|vidéos sponsoris/.test(t))return"tools";
   if(id==="dlvCard")return"dlv";
   if(id==="pctCard")return"pct";
   if(id==="archcard"||/archives/.test(t))return"arch";
@@ -11263,5 +11263,270 @@ function mount(){if($("svCard"))return;var a=$("admtools");if(!a||!a.parentNode)
  d.innerHTML='<h2 style="margin:0 0 4px">🎬 Vidéos sponsorisées</h2><p class="sm" style="margin-bottom:10px">Voir, supprimer une vidéo sponsorisée, ou supprimer le sponsor entier.</p><button class="btn wh" style="margin:0" onclick="svToggle()">🎬 GÉRER / SUPPRIMER LES VIDÉOS</button><div id="svBody" hidden></div>';a.parentNode.insertBefore(d,a)}
 var t=setInterval(function(){mount();if($("svCard"))clearInterval(t)},700);document.addEventListener("DOMContentLoaded",mount);
 })();
+</script>
+<script id="rr-v33">
+/* ===== v33 : commandes en salle (WhatsApp), défi libre, suppression des vidéos sponsorisées, durcissement ===== */
+(function(){
+"use strict";
+const g=id=>document.getElementById(id);
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P7=()=>(window.P7T=window.P7T||{});
+const dbev=id=>{try{return(typeof DBEV!=="undefined"?DBEV:[]).find(x=>x.id===id)||(typeof ALLEV!=="undefined"?ALLEV:[]).find(x=>x.id===id)||null}catch(e){return null}};
+const money=(n,c)=>{const v=Math.round((+n||0)*100)/100;return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(v)+" "+(c==="FC"?"FC":"$")};
+/* Numéro WhatsApp → chiffres internationaux (0970… devient 243970…) */
+const normWa=v=>{let d=String(v||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);else if(d.length===10&&d[0]==="0")d="243"+d.slice(1);return d.length>=9&&d.length<=15?d:""};
+/* Une photo n'est acceptée que si elle vient de notre stockage public */
+const okImg=u=>typeof u==="string"&&u.indexOf(SB+"/storage/v1/object/public/")===0&&u.length<400;
+const okHttps=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/i.test(u)&&u.length<600;
+const curEv=()=>(window.p5Ev&&window.p5Ev())||{};
+const curId=()=>window.p5Cur&&window.p5Cur();
+async function saveMode(patch){
+ const id=curId(),e=curEv(),m=Object.assign({},e.modes||{},patch);
+ await api("events?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({modes:m})});
+ e.modes=m;const d=dbev(id);if(d)d.modes=m;
+}
+const modal=h=>{g("mc").innerHTML='<div style="background:#fff;color:#000;border-radius:16px;padding:14px;width:100%;max-width:420px;margin:auto;text-align:left;max-height:86vh;overflow:auto">'+h+"</div>";g("mo").classList.add("on")};
+
+/* =====================================================================
+   1) 🍽️ COMMANDES EN SALLE : l'organisateur (catégories, prix, photos, WhatsApp)
+   ===================================================================== */
+let FD={on:false,wa:"",cats:[]};
+const PRESET=["Nourriture","Boissons","Snacks","Desserts"];
+const blankItem=()=>({n:"",p:"",c:"USD",i:""});
+function fdRead(){
+ const b=g("fd_b");if(!b)return;
+ FD.on=!!(g("fd_on")||{}).checked;FD.wa=((g("fd_wa")||{}).value||"").trim();
+ FD.cats=[...b.querySelectorAll(".fdc")].map((c,ci)=>({
+  n:c.querySelector(".fdcn").value.trim().slice(0,30),
+  items:[...c.querySelectorAll(".fdi")].map((r,ii)=>{const old=(FD.cats[ci]&&FD.cats[ci].items[ii])||{};return{n:r.querySelector(".fdn").value.trim().slice(0,40),p:r.querySelector(".fdp").value,c:r.querySelector(".fdu").value==="FC"?"FC":"USD",i:old.i||""}})
+ }));
+}
+function itemRow(it,ci,ii){
+ const img=okImg(it.i)?'<img alt="" src="'+E(it.i)+'" style="width:100%;height:100%;object-fit:cover">':"📷";
+ return '<div class="fdi" style="display:flex;gap:8px;align-items:center;margin:10px 0">'+
+ '<label style="width:64px;height:64px;flex:none;border-radius:12px;border:1.5px dashed #5d716c;display:grid;place-items:center;overflow:hidden;cursor:pointer;font-size:22px" title="Ajouter une photo">'+img+'<input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="fd33Photo('+ci+','+ii+',this)"></label>'+
+ '<div style="flex:1;min-width:0"><input class="fdn" maxlength="40" placeholder="Nom (ex : Coca-Cola 33 cl)" value="'+E(it.n)+'">'+
+ '<div style="display:flex;gap:6px;margin-top:6px"><input class="fdp" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Prix" value="'+E(it.p)+'" style="flex:1;min-width:0"><select class="fdu" style="width:84px"><option value="USD"'+(it.c==="FC"?"":" selected")+'>$ USD</option><option value="FC"'+(it.c==="FC"?" selected":"")+'>FC</option></select></div></div>'+
+ '<button class="p4b" onclick="fd33DelI('+ci+','+ii+')" title="Supprimer">🗑️</button></div>';
+}
+function fdDraw(){
+ const b=g("fd_b");if(!b)return;
+ b.innerHTML=FD.cats.map((c,ci)=>'<div class="p5cd fdc"><div style="display:flex;gap:8px;align-items:center"><input class="fdcn" maxlength="30" placeholder="Catégorie (ex : Boissons)" value="'+E(c.n)+'" style="flex:1;font-weight:700"><button class="p4b" onclick="fd33DelC('+ci+')" title="Supprimer la catégorie">🗑️</button></div>'+
+  c.items.map((it,ii)=>itemRow(it,ci,ii)).join("")+
+  '<button class="p4b o" onclick="fd33AddI('+ci+')">➕ Ajouter un article</button></div>').join("")||'<p class="sm">Aucune catégorie pour le moment. Touchez un bouton ci-dessous pour commencer.</p>';
+}
+P7().food=async function(b){
+ const e=curEv(),F=(e.modes||{}).food||{};
+ FD={on:!!F.on,wa:F.wa||"",cats:(F.cats||[]).map(c=>({n:c.n||"",items:(c.items||[]).map(it=>({n:it.n||"",p:it.p==null?"":it.p,c:it.c==="FC"?"FC":"USD",i:it.i||""}))}))};
+ b.innerHTML='<div class="p5cd"><b>🍽️ Commandes de nourriture et boissons en salle</b><small>Vos spectateurs commandent depuis leur place. La commande arrive sur <b>votre WhatsApp</b> avec leur nom, leur numéro et leur code de billet : tout est déjà dans leur billet, ils ne tapent rien.</small>'+
+ '<label class="sm" style="display:block;margin-top:8px"><input id="fd_on" type="checkbox" style="width:auto" '+(FD.on?"checked":"")+'> ✅ Activer les commandes pour cet événement</label>'+
+ '<label class="sm" style="display:block;margin-top:8px">📲 Numéro WhatsApp qui reçoit les commandes</label><input id="fd_wa" type="tel" inputmode="tel" maxlength="20" placeholder="+243 970 000 000" value="'+E(FD.wa)+'"></div>'+
+ '<div id="fd_b"></div>'+
+ '<div class="p5cd"><small>Ajouter une catégorie :</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+PRESET.map(n=>'<button class="p4b" onclick="fd33AddC(\''+n+'\')">➕ '+n+'</button>').join("")+'<button class="p4b o" onclick="fd33AddC(\'\')">➕ Autre catégorie</button></div></div>'+
+ '<button class="btn dk" onclick="fd33Save()">💾 Enregistrer le menu</button><div id="fd_m" class="sm" style="margin-top:8px"></div>';
+ fdDraw();
+};
+window.fd33AddC=function(n){fdRead();if(FD.cats.length>=12){alert("12 catégories maximum.");return}FD.cats.push({n:n,items:[blankItem()]});fdDraw()};
+window.fd33DelC=function(ci){fdRead();const c=FD.cats[ci];if(c&&(c.items.length||c.n)&&!confirm("Supprimer la catégorie « "+(c.n||"sans nom")+" » et ses articles ?"))return;FD.cats.splice(ci,1);fdDraw()};
+window.fd33AddI=function(ci){fdRead();const c=FD.cats[ci];if(!c)return;if(c.items.length>=40){alert("40 articles maximum par catégorie.");return}c.items.push(blankItem());fdDraw()};
+window.fd33DelI=function(ci,ii){fdRead();const c=FD.cats[ci];if(!c)return;c.items.splice(ii,1);fdDraw()};
+function shrink(file,max){
+ return new Promise((res,rej)=>{
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type))return rej(new Error("Format non accepté : choisissez une photo JPG, PNG ou WebP."));
+  if(file.size>15*1024*1024)return rej(new Error("Photo trop lourde (15 Mo maximum)."));
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
+   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   c.toBlob(bl=>bl?res(bl):rej(new Error("Photo illisible.")),"image/jpeg",.8)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Photo illisible."))};im.src=u;
+ });
+}
+window.fd33Photo=async function(ci,ii,inp){
+ const f=inp.files&&inp.files[0];inp.value="";if(!f)return;fdRead();
+ const m=g("fd_m");if(m)m.textContent="⏳ Envoi de la photo…";
+ try{
+  const bl=await shrink(f,720);
+  const path=(myId()||"anon")+"/food-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+".jpg";
+  const r=await af(SB+"/storage/v1/object/affiches/"+path,{method:"POST",headers:{"Content-Type":"image/jpeg"},body:bl});
+  if(!r.ok)throw new Error("Envoi impossible ("+r.status+"). Reconnectez-vous puis réessayez.");
+  const it=FD.cats[ci]&&FD.cats[ci].items[ii];if(it)it.i=SB+"/storage/v1/object/public/affiches/"+path;
+  fdDraw();const m2=g("fd_m");if(m2)m2.textContent="✅ Photo ajoutée. Pensez à enregistrer le menu.";
+ }catch(x){const m3=g("fd_m");if(m3){m3.textContent="❌ "+(x.message||x);m3.style.color="#fca5a5"}}
+};
+window.fd33Save=async function(){
+ fdRead();
+ const wa=normWa(FD.wa);
+ const cats=FD.cats.map(c=>({n:c.n,items:c.items.filter(it=>it.n&&+it.p>=0&&String(it.p)!=="").map(it=>({n:it.n.slice(0,40),p:Math.min(1e7,Math.round((+it.p)*100)/100),c:it.c==="FC"?"FC":"USD",i:okImg(it.i)?it.i:""}))})).filter(c=>c.items.length);
+ cats.forEach(c=>{if(!c.n)c.n="Menu"});
+ if(FD.on){
+  if(!wa){alert("Entrez un numéro WhatsApp valide (ex : +243 970 000 000) : c'est là que vous recevrez les commandes.");return}
+  if(!cats.length){alert("Ajoutez au moins un article avec son prix.");return}
+ }
+ const m=g("fd_m");if(m){m.style.color="";m.textContent="⏳ Enregistrement…"}
+ try{await saveMode({food:{on:FD.on,wa:wa,cats:cats}});FD.wa=wa;if(typeof toast==="function")toast("Menu enregistré ✅");if(m)m.textContent="✅ Enregistré. Les spectateurs voient le menu sur leur billet.";}
+ catch(x){if(m){m.textContent="❌ "+(x&&x.message||"Enregistrement impossible");m.style.color="#fca5a5"}}
+};
+
+/* =====================================================================
+   2) 🍽️ COMMANDES EN SALLE : le spectateur (depuis son billet)
+   ===================================================================== */
+const _oldMenu=window.f6Menu;
+let FQ={},FO=null;
+window.f6Menu=function(i){
+ const o=(window.MY&&MY.list||[])[i];if(!o)return;
+ const ev=dbev(o.event_id),F=ev&&ev.modes&&ev.modes.food;
+ const cats=F&&F.on&&normWa(F.wa)?(F.cats||[]).filter(c=>(c.items||[]).length):[];
+ if(!cats.length){if(typeof _oldMenu==="function")return _oldMenu(i);modal("<p>Le menu n'est pas encore disponible pour cet événement.</p><button class=\"p4b\" onclick=\"closeMo()\">Fermer</button>");return}
+ FO={o:o,ev:ev,wa:normWa(F.wa),cats:cats,cat:0};FQ={};fqDraw();
+};
+function fqTotals(){
+ const t={};let n=0;
+ FO.cats.forEach((c,ci)=>c.items.forEach((it,ii)=>{const q=FQ[ci+":"+ii]||0;if(q>0){t[it.c]=(t[it.c]||0)+q*it.p;n+=q}}));
+ return{t,n};
+}
+function fqDraw(){
+ const F=FO,c=F.cats[F.cat];
+ const chips=F.cats.map((x,ci)=>'<button class="p4b'+(ci===F.cat?" o":"")+'" onclick="fq33Cat('+ci+')">'+E(x.n)+'</button>').join("");
+ const rows=c.items.map((it,ii)=>{
+  const k=F.cat+":"+ii,q=FQ[k]||0;
+  return '<div style="display:flex;gap:10px;align-items:center;margin:10px 0">'+
+   (okImg(it.i)?'<img alt="" loading="lazy" src="'+E(it.i)+'" style="width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:#eee">':'<div style="width:64px;height:64px;border-radius:12px;background:#f1f1ef;display:grid;place-items:center;font-size:26px;flex:none">'+(/boisson|jus|bière|biere|drink/i.test(c.n)?"🥤":"🍽️")+'</div>')+
+   '<div style="flex:1;min-width:0"><b style="display:block;font-size:14px">'+E(it.n)+'</b><span style="font-size:13px;color:#555">'+E(money(it.p,it.c))+'</span></div>'+
+   '<div style="display:flex;align-items:center;gap:6px;flex:none"><button class="p4b" style="width:34px;padding:6px 0" onclick="fq33Q('+F.cat+','+ii+',-1)">−</button><b id="fq_'+F.cat+'_'+ii+'" style="min-width:20px;text-align:center">'+q+'</b><button class="p4b o" style="width:34px;padding:6px 0" onclick="fq33Q('+F.cat+','+ii+',1)">+</button></div></div>';
+ }).join("");
+ modal('<b style="font-size:16px">🍽️ Commander depuis ma place</b><div style="font-size:12px;color:#555;margin:4px 0 8px">'+E(F.o.title||"")+' · Votre nom, votre numéro et votre billet sont ajoutés automatiquement. Vous payez à la livraison.</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">'+chips+'</div>'+rows+
+  '<input id="fq_pl" maxlength="40" placeholder="Votre place / table (ex : Rangée C, siège 12)" style="width:100%;margin:8px 0;padding:10px;border:1.5px solid #ddd;border-radius:10px;color:#000;background:#fff">'+
+  '<div id="fq_tot" style="font-weight:800;margin:6px 0"></div>'+
+  '<button class="p4b o" id="fq_go" style="width:100%;padding:12px;font-size:15px" onclick="fq33Send()">📲 Envoyer ma commande sur WhatsApp</button>'+
+  '<button class="p4b" style="width:100%;margin-top:8px" onclick="closeMo()">Fermer</button>');
+ fqTot();
+}
+function fqTot(){
+ const {t,n}=fqTotals(),el=g("fq_tot"),bt=g("fq_go");if(!el)return;
+ el.textContent=n?("Total : "+Object.keys(t).map(c=>money(t[c],c)).join(" + ")+" · "+n+" article"+(n>1?"s":"")):"Choisissez vos articles avec + et −";
+ if(bt)bt.disabled=!n;
+}
+window.fq33Cat=function(ci){const pl=(g("fq_pl")||{}).value||"";FO.cat=ci;fqDraw();if(g("fq_pl"))g("fq_pl").value=pl};
+window.fq33Q=function(ci,ii,d){
+ const k=ci+":"+ii,tot=fqTotals().n,cur=FQ[k]||0;
+ if(d>0&&(cur>=20||tot>=60)){return}
+ FQ[k]=Math.max(0,cur+d);const el=g("fq_"+ci+"_"+ii);if(el)el.textContent=FQ[k];fqTot();
+};
+window.fq33Send=function(){
+ const F=FO;if(!F)return;
+ const {t,n}=fqTotals();if(!n)return;
+ const lines=[];
+ F.cats.forEach((c,ci)=>c.items.forEach((it,ii)=>{const q=FQ[ci+":"+ii]||0;if(q>0)lines.push("• "+q+" × "+it.n+" = "+money(q*it.p,it.c))}));
+ const pl=String((g("fq_pl")||{}).value||"").trim().slice(0,40),o=F.o,M=window.MY||{};
+ const msg=["🍽️ *COMMANDE EN SALLE*","🎭 "+(o.title||(F.ev&&F.ev.title)||""),"👤 "+(o.name||M.name||""),"📞 "+(M.phone||""),"🎟️ Billet : "+(o.code||""),"📍 Place / table : "+(pl||"non précisé"),"",lines.join("\n"),"","*TOTAL : "+Object.keys(t).map(c=>money(t[c],c)).join(" + ")+"* (paiement à la livraison)"].join("\n");
+ const url="https://wa.me/"+F.wa+"?text="+encodeURIComponent(msg);
+ const w=window.open(url,"_blank","noopener,noreferrer");if(!w)location.href=url;
+};
+
+/* =====================================================================
+   3) 🎯 DÉFI / QUESTION / DEVINETTE / IMAGINATION : un seul champ libre
+   ===================================================================== */
+const KINDS=[["defi","🎯","Défi"],["question","❓","Question"],["devinette","🧩","Devinette"],["imagination","💭","Imagination"]];
+const kind=k=>KINDS.find(x=>x[0]===k)||KINDS[1];
+let CH={on:false,items:[],prize:""};
+function chRead(){
+ const b=g("ch33_b");if(!b)return;
+ CH.on=!!(g("ch33_on")||{}).checked;CH.prize=((g("ch33_pz")||{}).value||"").trim().slice(0,80);
+ CH.items=[...b.querySelectorAll(".ch33r")].map(r=>({k:r.querySelector(".ch33k").value,t:r.querySelector(".ch33t").value.trim().slice(0,400)}));
+}
+function chDraw(){
+ const b=g("ch33_b");if(!b)return;
+ b.innerHTML=CH.items.map((x,i)=>'<div class="p5cd ch33r"><div style="display:flex;gap:8px;align-items:center"><b style="white-space:nowrap">#'+(i+1)+'</b><select class="ch33k" style="flex:1">'+KINDS.map(k=>'<option value="'+k[0]+'"'+(k[0]===x.k?" selected":"")+'>'+k[1]+" "+k[2]+'</option>').join("")+'</select><button class="p4b" onclick="ch33Del('+i+')" title="Supprimer">🗑️</button></div>'+
+  '<textarea class="ch33t" rows="3" maxlength="400" placeholder="Écrivez ici votre défi, votre question, votre devinette ou votre sujet d\'imagination…" style="width:100%;margin-top:8px">'+E(x.t)+'</textarea></div>').join("");
+}
+P7().chal=async function(b){
+ const C=(curEv().modes||{}).challenge||{};
+ CH={on:!!C.on,items:(C.items||[]).map(x=>({k:kind(x.k)[0],t:String(x.t||"")})),prize:C.prize||""};
+ if(!CH.items.length)CH.items=[{k:"question",t:""}];
+ b.innerHTML='<div class="p5cd"><b>🎯 Défi pour spectateurs</b><small>Écrivez simplement ce que vous voulez proposer : un <b>défi</b>, une <b>question</b>, une <b>devinette</b> ou un sujet d\'<b>imagination</b>. Le spectateur le voit sur son billet et vous répond sur WhatsApp. C\'est vous qui choisissez qui gagne.</small>'+
+ '<label class="sm" style="display:block;margin-top:8px"><input id="ch33_on" type="checkbox" style="width:auto" '+(CH.on?"checked":"")+'> ✅ Activer pour cet événement</label></div>'+
+ '<div id="ch33_b"></div>'+
+ '<button class="p4b o" onclick="ch33Add()">➕ Ajouter un autre</button>'+
+ '<div class="p5cd" style="margin-top:10px"><b>🎁 Récompense (facultatif)</b><input id="ch33_pz" maxlength="80" placeholder="Ex : un T-shirt, 2 billets VIP…" value="'+E(CH.prize)+'"></div>'+
+ '<button class="btn dk" onclick="ch33Save()">💾 Enregistrer</button><div id="ch33_m" class="sm" style="margin-top:8px"></div>';
+ chDraw();
+};
+window.ch33Add=function(){chRead();if(CH.items.length>=10){alert("10 maximum.");return}CH.items.push({k:"question",t:""});chDraw()};
+window.ch33Del=function(i){chRead();CH.items.splice(i,1);if(!CH.items.length)CH.items=[{k:"question",t:""}];chDraw()};
+window.ch33Save=async function(){
+ chRead();
+ const items=CH.items.filter(x=>x.t.length>=3).map(x=>({k:kind(x.k)[0],t:x.t}));
+ if(CH.on&&!items.length){alert("Écrivez au moins un défi, une question, une devinette ou un sujet d'imagination.");return}
+ const m=g("ch33_m");if(m){m.style.color="";m.textContent="⏳ Enregistrement…"}
+ try{await saveMode({challenge:{on:CH.on,items:items,prize:CH.prize,tiers:[]}});if(typeof toast==="function")toast("Enregistré ✅");if(m)m.textContent="✅ Enregistré. Les spectateurs le voient sur leur billet."}
+ catch(x){if(m){m.textContent="❌ "+(x&&x.message||"Enregistrement impossible");m.style.color="#fca5a5"}}
+};
+/* côté spectateur : bouton sur le billet */
+window.ch33Open=function(i){
+ const o=(window.MY&&MY.list||[])[i];if(!o)return;
+ const ev=dbev(o.event_id)||{},C=(ev.modes||{}).challenge||{},its=(C.items||[]).filter(x=>x&&x.t);
+ const wa=normWa(ev.whatsapp||(ev.modes&&ev.modes.food&&ev.modes.food.wa)||"");
+ if(!C.on||!its.length){modal('<p>Aucun défi pour le moment.</p><button class="p4b" onclick="closeMo()">Fermer</button>');return}
+ modal('<b style="font-size:16px">🎯 '+E(ev.title||o.title||"")+'</b>'+(C.prize?'<div style="margin:6px 0;padding:8px 10px;background:#fff6dc;border-radius:10px;font-size:13px">🎁 À gagner : <b>'+E(C.prize)+'</b></div>':"")+
+  its.map(x=>{const k=kind(x.k),msg="Bonjour 👋 Je réponds au "+k[2].toLowerCase()+" : « "+x.t+" »\n\nMa réponse : \n\n👤 "+(o.name||"")+" · 🎟️ "+(o.code||"");
+   return '<div style="margin:12px 0;padding:10px;border:1px solid #e3e3e0;border-radius:12px"><div style="font-size:12px;font-weight:800;color:#555">'+k[1]+" "+k[2].toUpperCase()+'</div><p style="margin:6px 0;font-size:15px;white-space:pre-wrap">'+E(x.t)+'</p>'+
+   (wa?'<a class="p4b o" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" style="text-decoration:none;display:inline-block">💬 Répondre sur WhatsApp</a>':'<small style="color:#555">Répondez à l\'organisateur sur place.</small>')+'</div>'}).join("")+
+  '<button class="p4b" style="width:100%" onclick="closeMo()">Fermer</button>');
+};
+/* ajoute les boutons sur la carte de billet (« Mes places ») */
+const _mc=window.mcard;
+if(typeof _mc==="function")window.mcard=function(o,i){
+ let s=_mc.apply(this,arguments);
+ try{
+  if(o.status!=="confirmed")return s;
+  const ev=dbev(o.event_id)||{},m=ev.modes||{},C=m.challenge||{};
+  if(C.on&&(C.items||[]).length){
+   const btn='<button class="p4b o" onclick="ch33Open('+i+')">🎯 Défi du spectacle</button>';
+   const re=/<button class="p4b[^"]*" onclick="f6Menu\(/;
+   s=re.test(s)?s.replace(re,btn+"$&"):s.replace(/<\/div>\s*$/,btn+"</div>");
+  }
+ }catch(e){}
+ return s;
+};
+
+/* =====================================================================
+   4) 🎬 VIDÉOS SPONSORISÉES : supprimer depuis le dashboard
+   ===================================================================== */
+const SV={L:[]};
+async function svRpc(n,a){
+ const r=await af(SB+"/rest/v1/rpc/"+n,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(a||{})});
+ let d=null;try{d=await r.json()}catch(e){}
+ if(!r.ok)throw new Error((d&&d.message)||"Refusé ("+r.status+") : droits administrateur requis.");
+ return d;
+}
+async function svLoad(){
+ try{SV.L=await svRpc("admin_sponsors")}
+ catch(e){const r=await af(SB+"/rest/v1/sponsors?select=*&order=name");if(!r.ok)throw new Error("Impossible de charger les sponsors.");SV.L=await r.json()}
+ SV.L=Array.isArray(SV.L)?SV.L:[];
+}
+function svDraw(msg,ok){
+ const b=g("sv33_b");if(!b)return;
+ const V=SV.L.filter(s=>s.video_url);
+ b.innerHTML='<div class="p5cd"><b>🎬 Vidéos sponsorisées</b><small>Touchez « Supprimer la vidéo » pour retirer une vidéo : elle ne sera plus diffusée dans le spot. Vous pouvez aussi supprimer le sponsor entier.</small>'+(V.length?'<button class="p4b" style="background:#7f1d1d;color:#fff" data-act="all">🗑️ Supprimer toutes les vidéos ('+V.length+')</button>':"")+'</div>'+
+ (V.length?V.map(s=>'<div class="p5cd" data-id="'+E(s.id)+'"><b>'+E(s.name||"Sponsor")+'</b>'+(okHttps(s.video_url)?'<video controls playsinline preload="none" src="'+E(s.video_url)+'" style="width:100%;margin:8px 0;border-radius:12px;max-height:240px;background:#000"></video>':"")+
+  '<button class="p4b" style="background:#7f1d1d;color:#fff" data-act="vid">🗑️ Supprimer la vidéo</button> <button class="p4b" data-act="spo">❌ Supprimer le sponsor</button></div>').join(""):'<p class="sm">Aucune vidéo sponsorisée pour le moment.</p>')+
+ '<div class="sm" id="sv33_m" style="margin-top:8px;'+(ok===false?"color:#fca5a5":"")+'">'+E(msg||"")+'</div>';
+}
+P7().svid=async function(b){
+ b.innerHTML='<div id="sv33_b"><p class="sm">⏳ Chargement…</p></div>';
+ try{await svLoad();svDraw()}catch(e){g("sv33_b").innerHTML='<p class="sm" style="color:#fca5a5">❌ '+E(e.message)+'</p>';return}
+ b.onclick=async function(ev){
+  const t=ev.target.closest&&ev.target.closest("[data-act]");if(!t)return;
+  const act=t.getAttribute("data-act"),card=t.closest("[data-id]"),id=card&&card.getAttribute("data-id");
+  try{
+   if(act==="vid"){if(!confirm("Supprimer cette vidéo sponsorisée ?"))return;await svRpc("set_sponsor_media",{p_id:id,p_video:""});SV.L.forEach(s=>{if(String(s.id)===id)s.video_url=null});svDraw("Vidéo supprimée ✅")}
+   else if(act==="all"){const V=SV.L.filter(s=>s.video_url);if(!V.length||!confirm("Supprimer TOUTES les vidéos sponsorisées ("+V.length+") ?"))return;let bad=0;for(const s of V){try{await svRpc("set_sponsor_media",{p_id:s.id,p_video:""});s.video_url=null}catch(e){bad++}}svDraw(bad?"⚠️ "+bad+" échec(s)":"Toutes les vidéos sont supprimées ✅",!bad)}
+   else if(act==="spo"){if(!confirm("Supprimer ce sponsor ET sa vidéo définitivement ?"))return;const r=await af(SB+"/rest/v1/sponsors?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}});if(!r.ok)throw new Error("Suppression refusée (droits administrateur requis).");SV.L=SV.L.filter(s=>String(s.id)!==id);svDraw("Sponsor supprimé ✅")}
+  }catch(e){svDraw("❌ "+(e.message||e),false)}
+ };
+};
+})();
+
 </script>
 </body></html>
