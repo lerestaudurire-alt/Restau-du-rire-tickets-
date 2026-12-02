@@ -7839,6 +7839,13 @@ window.partnerPDF=async function(){
   X.p("Écrivez-nous sur WhatsApp au "+HEAD.tel+" ou par e-mail à "+HEAD.mail+". Notre équipe vous répond pour étudier votre projet, répondre à vos questions et vous proposer la convention adaptée.");
   await saveBlob(X.finish(),"partenariat-restau-du-rire-tickets.pdf");
  }catch(e){alert("❌ "+((e&&e.message)||e))}};
+/* ---------------- PDF : documents d'information (même modèle officiel que les rapports) ---------------- */
+window.docPDF=async function(title,items,slug){const now=new Date();
+ const M={title:title,full:title,kindLabel:"Document officiel",evWhen:"",now:now,info:[["Référence","DOC-"+dKey(now).replace(/-/g,"")],["Date",dLong(now)],["Émetteur","Restau du Rire Tickets, Bukavu, RD Congo"],["Contact","WhatsApp "+HEAD.tel+" · "+HEAD.mail]]};
+ const X=await pdfNew(M);let li=[];const fl=()=>{if(li.length){X.bul(li);li=[]}};
+ items.forEach(it=>{if(it.li){li.push(it.t);return}fl();if(it.h)X.h(it.t);else X.p(it.t)});fl();
+ await saveBlob(X.finish(),"restau-du-rire-"+slug+".pdf")};
+
 
 /* ---------------- PDF : rapport complet ---------------- */
 const pc=(a,b)=>b>0?String(Math.round(a*1000/b)/10).replace(".",",")+" %":"0 %";
@@ -11195,6 +11202,66 @@ window.rrExport=function(){var inf=document.querySelector("#mc .inf");if(!inf)re
 function wrap(){if(typeof window.showInfo!=="function"||window.showInfo.__exp)return;var o=window.showInfo;
  window.showInfo=function(k){var r=o.apply(this,arguments);try{var inf=document.querySelector("#mc .inf");if(inf&&k!=="install"&&!inf.querySelector(".rr-expb")){var b=document.createElement("button");b.type="button";b.className="rr-expb";b.innerHTML=ICON+"Exporter";b.onclick=window.rrExport;var f=[].slice.call(inf.querySelectorAll("button.ab")).pop();inf.insertBefore(b,f||null)}}catch(e){}return r};window.showInfo.__exp=1}
 wrap();document.addEventListener("DOMContentLoaded",wrap);
+})();
+</script>
+<script id="rr-pdf-js">
+(function(){
+var MAP={"—":0x97,"–":0x96,"’":0x92,"‘":0x91,"“":0x93,"”":0x94,"…":0x85,"œ":0x9c,"Œ":0x8c,"€":0x80,"•":0x95};
+function clean(t){var o="";for(var ch of String(t)){var c=ch.codePointAt(0);if(c===0xa0||c===0x202f||c===0x2009||c===9||c===10||c===13)o+=" ";else if(c===0xfe0f||c===0x200d)continue;else if(MAP[ch]||(c>=32&&c<=126)||(c>=161&&c<=255))o+=ch}return o.replace(/\s+/g," ")}
+function enc(s){var o="";for(var ch of s){o+=MAP[ch]?String.fromCharCode(MAP[ch]):ch}return o.replace(/[\\()]/g,"\\$&")}
+function blocks(root){var out=[],buf="",head=0;
+ function flush(h){var t=clean(buf).trim();if(t)out.push({t:t,h:h||0});buf=""}
+ (function walk(n,h){if(n.nodeType===3){buf+=n.nodeValue;return}if(n.nodeType!==1)return;var tg=n.tagName;
+  if(tg==="BUTTON"||tg==="STYLE"||tg==="SCRIPT"||tg==="SVG"||tg==="svg")return;
+  if(tg==="SPAN"&&/^\s*\d+\s*$/.test(n.textContent)&&n.parentNode&&/^H\d$/.test(n.parentNode.tagName))return;
+  if(tg==="BR"){flush(h);return}
+  var blk=/^(DIV|P|LI|UL|OL|H1|H2|H3|H4|SECTION|ARTICLE|TABLE|TR)$/.test(tg),hh=/^H[1-4]$/.test(tg)?1:h;
+  if(blk)flush(h);if(tg==="LI")buf="• ";
+  for(var c=n.firstChild;c;c=c.nextSibling)walk(c,hh);if(tg==="A")buf+=" ";if(blk)flush(hh)})(root,0);flush(0);return out}
+function build(title,items){var W=595.28,H=841.89,M=48,mw=W-2*M,cv=document.createElement("canvas").getContext("2d");
+ var pages=[],cur="",y=H-M;
+ function fnt(sz,b){cv.font=(b?"bold ":"")+sz+"px Helvetica,Arial,sans-serif"}
+ function wrap(t,sz,b){fnt(sz,b);var ws=t.split(" "),ls=[],l="";ws.forEach(function(w){var n=l?l+" "+w:w;if(cv.measureText(n).width>mw&&l){ls.push(l);l=w}else l=n});if(l)ls.push(l);return ls}
+ function np(){pages.push(cur);cur="";y=H-M}
+ function line(t,sz,b,col,gap){y-=gap||0;if(y-sz*1.3<M+14)np();y-=sz*1.3;cur+="BT "+col+" /F"+(b?2:1)+" "+sz+" Tf "+M+" "+y.toFixed(1)+" Td ("+enc(t)+") Tj ET\n"}
+ var DK="0.06 0.18 0.16 rg",TX="0.12 0.12 0.12 rg",GR="0.45 0.45 0.45 rg";
+ wrap(title,20,1).forEach(function(l,i){line(l,20,1,DK,i?2:0)});
+ line("Restau du Rire Tickets · "+new Date().toLocaleDateString("fr-FR"),9,0,GR,4);
+ y-=8;cur+="0.06 0.18 0.16 RG 1.2 w "+M+" "+y.toFixed(1)+" m "+(W-M)+" "+y.toFixed(1)+" l S\n";y-=6;
+ items.forEach(function(it){if(it.h)wrap(it.t,12.5,1).forEach(function(l,i){line(l,12.5,1,DK,i?1:11)});else wrap(it.t,10.5,0).forEach(function(l,i){line(l,10.5,0,TX,i?1.5:5)})});
+ pages.push(cur);var N=pages.length;
+ pages=pages.map(function(c,i){return c+"BT "+GR+" /F1 8 Tf "+M+" 24 Td ("+enc("Restau du Rire Tickets · page "+(i+1)+"/"+N)+") Tj ET\n"});
+ var o=["<< /Type /Catalog /Pages 2 0 R >>","","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"],kids=[];
+ pages.forEach(function(c,i){var ci=5+2*i,pi=6+2*i;o[ci-1]="<< /Length "+c.length+" >>\nstream\n"+c+"endstream";o[pi-1]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+ci+" 0 R >>";kids.push(pi+" 0 R")});
+ o[1]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+N+" >>";
+ var p="%PDF-1.4\n",off=[];o.forEach(function(b,i){off.push(p.length);p+=(i+1)+" 0 obj\n"+b+"\nendobj\n"});
+ var x=p.length;p+="xref\n0 "+(o.length+1)+"\n0000000000 65535 f \n"+off.map(function(v){return String(v).padStart(10,"0")+" 00000 n \n"}).join("")+"trailer\n<< /Size "+(o.length+1)+" /Root 1 0 R >>\nstartxref\n"+x+"\n%%EOF";
+ var u=new Uint8Array(p.length);for(var i=0;i<p.length;i++)u[i]=p.charCodeAt(i)&255;return new Blob([u],{type:"application/pdf"})}
+function deliver(blob,name){var dl=function(){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},4000);try{toast("PDF prêt ✅")}catch(e){}};
+ try{var f=new File([blob],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(e){if(!e||e.name!=="AbortError")dl()});return}}catch(e){}dl()}
+window.rrExport=function(){var inf=document.querySelector("#mc .inf");if(!inf)return;var t=((inf.querySelector("h2")||{}).textContent||"Document").trim(),body=inf.querySelector("div[style*='line-height']")||inf;
+ try{var items=blocks(body),slug=clean(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"document";items.forEach(function(it){if(it.t.indexOf("• ")===0){it.li=1;it.t=it.t.slice(2)}});var fb=function(){deliver(build(clean(t),items),"restau-du-rire-"+slug+".pdf")};if(window.docPDF){try{toast("Création du PDF…")}catch(z){}window.docPDF(clean(t),items,slug).catch(function(){fb()})}else fb()}catch(e){try{toast("Export impossible : "+e.message)}catch(z){alert("Export impossible")}}};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rr-expb");if(b){e.stopImmediatePropagation();e.preventDefault();window.rrExport()}},true);
+})();
+</script>
+<script id="rr-spv-js">
+(function(){
+var $=function(i){return document.getElementById(i)},E=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function G(){return{SB:window.SB||(typeof SB!=="undefined"?SB:""),tok:(typeof tok!=="undefined"?tok:""),H:(typeof H==="function"?H:null)}}
+var L=[];
+async function rpc(n,a){var g=G(),r=await fetch(g.SB+"/rest/v1/rpc/"+n,{method:"POST",headers:g.H(g.tok,{"Content-Type":"application/json"}),body:JSON.stringify(a||{})}),d=null;try{d=await r.json()}catch(e){}if(!r.ok)throw new Error((d&&d.message)||"Erreur ("+r.status+")");return d}
+async function load(){var g=G();try{L=await rpc("admin_sponsors")}catch(e){var r=await fetch(g.SB+"/rest/v1/sponsors?select=*&order=name",{headers:g.H(g.tok,{})});if(!r.ok)throw new Error("Impossible de charger les sponsors.");L=await r.json()}L=(L||[])}
+function draw(){var b=$("svBody"),V=L.filter(function(s){return s.video_url});
+ b.innerHTML='<div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap">'+(V.length?'<button class="ab" style="background:#4a1c1c;color:#fff" onclick="svAll()">🗑 Supprimer toutes les vidéos ('+V.length+')</button>':"")+'</div>'+
+ (V.length?V.map(function(s){return'<div style="border:1px solid #dfe7e4;border-radius:18px;padding:12px;margin:10px 0"><b>'+E(s.name)+'</b><video controls playsinline preload="none" src="'+E(s.video_url)+'" style="width:100%;margin:8px 0;border-radius:12px;max-height:240px;background:#000"></video><button class="ab" style="background:#4a1c1c;color:#fff" onclick="svDel(\''+E(s.id)+'\')">🗑 Supprimer la vidéo</button> <button class="ab" onclick="svRm(\''+E(s.id)+'\')">❌ Supprimer le sponsor</button></div>'}).join(""):'<p class="sm">Aucune vidéo sponsorisée pour le moment.</p>')+'<div class="sm" id="svM"></div>'}
+function msg(t,ok){var m=$("svM");if(m){m.textContent=t;m.style.color=ok?"#0a7a4a":"#b91c1c"}}
+window.svToggle=async function(){var b=$("svBody");b.hidden=!b.hidden;if(b.hidden)return;b.innerHTML='<p class="sm">⏳ Chargement…</p>';try{await load();draw()}catch(e){b.innerHTML='<p class="sm" style="color:#b91c1c">❌ '+E(e.message)+'</p>'}};
+window.svDel=async function(id){if(!confirm("Supprimer cette vidéo sponsorisée ?"))return;try{await rpc("set_sponsor_media",{p_id:id,p_video:""});L.forEach(function(s){if(s.id===id)s.video_url=null});draw();msg("Vidéo supprimée ✅",1)}catch(e){msg("❌ "+e.message)}};
+window.svAll=async function(){var V=L.filter(function(s){return s.video_url});if(!V.length||!confirm("Supprimer TOUTES les vidéos sponsorisées ("+V.length+") ?"))return;var bad=0;for(var i=0;i<V.length;i++){try{await rpc("set_sponsor_media",{p_id:V[i].id,p_video:""});V[i].video_url=null}catch(e){bad++}}draw();msg(bad?"⚠️ "+bad+" échec(s)":"Toutes les vidéos sont supprimées ✅",!bad)};
+window.svRm=async function(id){if(!confirm("Supprimer ce sponsor ET sa vidéo définitivement ?"))return;var g=G();try{var r=await fetch(g.SB+"/rest/v1/sponsors?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:g.H(g.tok,{Prefer:"return=minimal"})});if(!r.ok)throw new Error("Suppression refusée (droits administrateur requis).");L=L.filter(function(s){return s.id!==id});draw();msg("Sponsor supprimé ✅",1)}catch(e){msg("❌ "+e.message)}};
+function mount(){if($("svCard"))return;var a=$("admtools");if(!a||!a.parentNode)return;var d=document.createElement("div");d.className="card adm-only";d.id="svCard";
+ d.innerHTML='<h2 style="margin:0 0 4px">🎬 Vidéos sponsorisées</h2><p class="sm" style="margin-bottom:10px">Voir, supprimer une vidéo sponsorisée, ou supprimer le sponsor entier.</p><button class="btn wh" style="margin:0" onclick="svToggle()">🎬 GÉRER / SUPPRIMER LES VIDÉOS</button><div id="svBody" hidden></div>';a.parentNode.insertBefore(d,a)}
+var t=setInterval(function(){mount();if($("svCard"))clearInterval(t)},700);document.addEventListener("DOMContentLoaded",mount);
 })();
 </script>
 </body></html>
