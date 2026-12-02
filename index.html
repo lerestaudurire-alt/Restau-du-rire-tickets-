@@ -11174,4 +11174,27 @@ function inject(){var h=document.querySelector("#cpOv .cp-top h2");if(h&&!$("tvB
 var t=setInterval(function(){if(window.cpOpen&&!window.cpOpen.__tv){var o=window.cpOpen;window.cpOpen=function(){var p=o.apply(this,arguments);inject();return p};window.cpOpen.__tv=1;clearInterval(t)}},500);
 })();
 </script>
+<style id="rr-exp">
+.rr-expb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;margin:14px 0 6px;padding:17px 18px;background:#fff;color:#0e2147;border:1px solid #dfe7e4;border-radius:22px;box-shadow:0 6px 18px rgba(14,47,43,.08);font:900 18px system-ui,-apple-system,sans-serif;cursor:pointer}
+.rr-expb svg{width:22px;height:22px;stroke:#0e2147;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rrpdf{display:none}
+@media print{body.rrpdfmode>*:not(#rrpdf){display:none!important}body.rrpdfmode #rrpdf{display:block!important;color:#111;font:14px/1.6 system-ui,Arial,sans-serif;padding:0}#rrpdf h1{font-size:22px;margin:0 0 4px}#rrpdf .rrm{color:#555;font-size:12px;border-bottom:2px solid #0e2f2b;padding-bottom:8px;margin-bottom:14px}#rrpdf .lgart{border:1px solid #ccc;border-radius:8px;padding:8px 10px;margin:8px 0;break-inside:avoid;background:#fff}#rrpdf button,#rrpdf .rr-expb{display:none!important}}
+</style>
+<script id="rr-exp-js">
+(function(){
+var ICON='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+window.rrExport=function(){var inf=document.querySelector("#mc .inf");if(!inf)return;
+ var t=(inf.querySelector("h2")||{}).textContent||"Document",body=inf.querySelector("div[style*='line-height']");
+ var old=document.getElementById("rrpdf");if(old)old.remove();
+ var d=document.createElement("div");d.id="rrpdf";
+ d.innerHTML="<h1></h1><div class='rrm'>Restau du Rire Tickets · "+new Date().toLocaleDateString("fr-FR")+"</div>"+(body?body.innerHTML:"");
+ d.querySelector("h1").textContent=t;d.querySelectorAll("button,.rr-expb").forEach(function(b){b.remove()});
+ document.body.appendChild(d);document.body.classList.add("rrpdfmode");var ot=document.title;document.title="Restau du Rire - "+t;
+ var done=function(){document.body.classList.remove("rrpdfmode");document.title=ot;var x=document.getElementById("rrpdf");if(x)x.remove();window.removeEventListener("afterprint",done)};
+ window.addEventListener("afterprint",done);setTimeout(function(){window.print()},120)};
+function wrap(){if(typeof window.showInfo!=="function"||window.showInfo.__exp)return;var o=window.showInfo;
+ window.showInfo=function(k){var r=o.apply(this,arguments);try{var inf=document.querySelector("#mc .inf");if(inf&&k!=="install"&&!inf.querySelector(".rr-expb")){var b=document.createElement("button");b.type="button";b.className="rr-expb";b.innerHTML=ICON+"Exporter";b.onclick=window.rrExport;var f=[].slice.call(inf.querySelectorAll("button.ab")).pop();inf.insertBefore(b,f||null)}}catch(e){}return r};window.showInfo.__exp=1}
+wrap();document.addEventListener("DOMContentLoaded",wrap);
+})();
+</script>
 </body></html>
