@@ -12,6 +12,14 @@
 <meta name="google-site-verification" content="AJcl9tamoX_UsPROH01Czb2d6ntHZdj8v3L9yyotSkw" />
 <link rel="canonical" href="https://lerestaudurire-alt.github.io/Restau-du-rire-tickets-/">
 <link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1b2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Restau du Rire">
+<meta name="application-name" content="Restau du Rire Tickets">
 <!-- Google Search Console : collez ici la balise de vérification fournie par Google
 <meta name="google-site-verification" content="CODE_ICI"> -->
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Restau du Rire Tickets">
@@ -3025,7 +3033,7 @@ function odbSec(t,b){
 function odbPro(px){px=px||"";const L=(MYEV||[]).filter(e=>e.status==="published"||e.status==="pending");if(!L.length)return`<div class="odpro"><h3 class="odh3">⚙️ Outils pro</h3><p class="odsm">Aucun événement sur le compte <b>${esc(myEmail()||"connecté")}</b>. Connectez-vous avec l'adresse e-mail utilisée pour créer votre événement : les 10 outils (rappels, parrainage, tirage, sponsors, billets…) apparaîtront ici.</p></div>`;
  const B=odbTools();
  return `<div class="odpro"><h3 class="odh3">⚙️ Outils pro</h3>${L.length>1?`<select id="odpe${px}" class="odpe">${L.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join("")}</select>`:`<input type="hidden" id="odpe${px}" value="${L[0].id}">`}<div class="odpg">${B.map(b=>`<button class="odpb" onclick="odbPro2('${b[2]}','${px}')"><i>${b[0]}</i><span>${b[1]}</span></button>`).join("")}</div></div>`}
-function odbTools(){return [["🧑‍💼","Billets en espèces pour les vendeurs","paper"],["🚪","Entrée / scanner","door"],["🏪","Caisse à la porte","pos"],["💰","Remise de caisse","cash"],["🧾","Journal des ventes","ventes"],["📊","Statistiques","stat"],...(role==="admin"?[["🎟️","Billets & stock (ajouter des billets)","tix"],["🔥","Dernière minute","tix"],["🎬","Vidéos sponsorisées (supprimer)","svid"],["🚫","Publicités sponsorisées (supprimer)","adsx"]]:[]),["✨","Options des billets (badges, groupe, avantages)","tkx"],["🎁","Packs (2 billets pour moins cher)","packs"],["🏷️","Codes promo","promo"],["🤝","Ambassadeurs","amb"],["🎁","Invités","inv"],["📺","Direct","live"],["📣","Annonce","news"],["📣","Message groupé","msg"],["💬","Rappels WhatsApp","rem"],["📍","Position GPS","geo"],["🏆","Meilleurs vendeurs","lead"],["🎰","Tirage au sort","draw"],["🎯","Défi / question / devinette","chal"],["🎁","Parrainage","ref"],["🎫","Pass saison","pass"],["🏷️","Sponsors & plan d'accès","spons"],["🍽️","Commandes nourriture & boissons","food"],["🎁","Billets cadeaux","gift"],["📢","Annulation","ann"]]}
+function odbTools(){return [["🧑‍💼","Billets en espèces pour les vendeurs","paper"],["🚪","Entrée / scanner","door"],["🏪","Caisse à la porte","pos"],["💰","Remise de caisse","cash"],["🧾","Journal des ventes","ventes"],["📊","Statistiques","stat"],...(role==="admin"?[["🔥","Dernière minute","tix"],["🚫","Publicités sponsorisées (supprimer)","adsx"]]:[]),["✨","Options des billets (badges, groupe, avantages)","tkx"],["🎁","Packs (2 billets pour moins cher)","packs"],["🏷️","Codes promo","promo"],["🤝","Ambassadeurs","amb"],["🎁","Invités","inv"],["📺","Direct","live"],["📣","Annonce","news"],["📣","Message groupé","msg"],["💬","Rappels WhatsApp","rem"],["📍","Position GPS","geo"],["🏆","Meilleurs vendeurs","lead"],["🎰","Tirage au sort","draw"],["🎯","Défi / question / devinette","chal"],["🎁","Parrainage","ref"],["🎫","Pass saison","pass"],["🏷️","Sponsors & plan d'accès","spons"],["🍽️","Commandes nourriture & boissons","food"],["🎁","Billets cadeaux","gift"],["📢","Annulation","ann"]]}
 window.odbMenu=function(){const m=$("odmenu");if(m){m.remove();return}const t=document.querySelector("#odb .odt")||document.querySelector(".odw .odt");if(!t)return;t.insertAdjacentHTML("afterend",`<div id="odmenu" class="odpro" style="margin:0 0 14px"><h3 class="odh3">☰ Outils pro &amp; gestion pro</h3><div class="odpg">${odbTools().map(b=>`<button class="odpb" onclick="odbMenu();odbPro2('${b[2]}','')"><i>${b[0]}</i><span>${b[1]}</span></button>`).join("")}</div></div>`)};
 function odbPro2(tab,px){const eid=($("odpe"+(px||""))||{}).value||((MYEV||[])[0]||{}).id,e=(MYEV||[]).find(x=>x.id===eid);if(!e)return;
  if(tab==="gift"){odbClose();location.hash="#event/"+evUrlKey(e);setTimeout(()=>toast("🎁 Sur le formulaire d'achat, cochez « C'est un cadeau »"),1200);return}
@@ -8923,7 +8931,7 @@ window.posterOnly=async function(e){
 window.posterShareGo=async function(){var f=window._pstF;if(!f)return;
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(z){if(z&&z.name==="AbortError")return}
  var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);toast("Affiche enregistrée ✅")};
-window.rkPoster=async function(id){var e=[].concat(typeof MYEV!=="undefined"?MYEV:[],typeof ALLEV!=="undefined"?ALLEV:[],typeof DBEV!=="undefined"?DBEV:[]).find(function(x){return x&&x.id===id});if(e)window.posterOnly(e)};
+window.rkPoster=function(id){return window.remPoster(id,0,"jj","rk")};
 
 /* ===== Affiche de rappel (J-30, J-14, J-7, J-3, J-1, Jour J) + texte de rappel professionnel ===== */
 var PRE=[];for(var pi=29;pi>=0;pi--)PRE.push(pi);
@@ -9086,68 +9094,75 @@ var CGI={},CGP=(async function(){try{var f=new FontFace("CongoF","url(data:font/
 function cgf(x,sz){x.font="italic 900 "+sz+"px CongoF,Montserrat,'Arial Black',Arial,sans-serif"}
 function cgt(x,t,px,py,sz,maxW,fill,sh,al){cgf(x,sz);var w=x.measureText(t).width||1,sx=Math.min(.78,maxW/w);if(sx<.6){sz=Math.max(18,Math.floor(sz*sx/.6));cgf(x,sz);w=x.measureText(t).width||1;sx=Math.min(.78,maxW/w)}
  if(sh){x.fillStyle=sh;dt(x,t,px+5,py+6,sx,al)}x.fillStyle=fill;dt(x,t,px,py,sx,al);return sz}
-function paintJJ(e,jv,im){
- var S=1500,c=document.createElement("canvas");c.width=S;c.height=S;var x=c.getContext("2d"),g,YE="#ffd51a",RD="#d7191f",NV="#0e1f5c",SH="rgba(8,20,80,.45)";
- g=x.createLinearGradient(0,0,S,S);g.addColorStop(0,"#5a86c4");g.addColorStop(.55,"#3f64ad");g.addColorStop(1,"#2a49a6");x.fillStyle=g;x.fillRect(0,0,S,S);
- x.fillStyle=NV;x.beginPath();x.moveTo(0,0);x.lineTo(290,0);x.lineTo(0,225);x.fill();x.strokeStyle="#e9a93a";x.lineWidth=9;x.beginPath();x.moveTo(0,215);x.lineTo(285,0);x.stroke();
- [[110,415,430,115,-.03],[30,510,580,150,-.03],[0,670,650,190,-.02],[60,880,600,190,-.02],[20,1030,640,170,-.03]].forEach(function(b){x.save();x.translate(b[0]+b[2]/2,b[1]+b[3]/2);x.rotate(b[4]);x.fillStyle="rgba(14,38,110,.66)";rr(x,-b[2]/2,-b[3]/2,b[2],b[3],38);x.fill();x.restore()});
- /* affiche officielle de l'événement */
- var px=695,py=215,bw=733,bh=1037,tt=String(e.title||"").toUpperCase();
- x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle="#fff";x.fillRect(px,py,bw,bh);x.restore();
- if(im&&im.width){var k=Math.min(bw/im.width,bh/im.height),pw=im.width*k,ph=im.height*k;x.drawImage(im,px+(bw-pw)/2,py+(bh-ph)/2,pw,ph)}else{x.fillStyle=NV;x.fillRect(px,py,bw,bh);cgt(x,tt,px+bw/2,py+bh/2,70,bw-80,"#fff",0,"center")}
- /* symboles du Congo Festival : bordures à motifs */
- [[CGI.l,0],[CGI.r,S-56]].forEach(function(a){var m=a[0];if(!m)return;var kk=56/m.width,hh=m.height*kk;for(var y=0;y<1260;y+=hh)x.drawImage(m,a[1],y,56,hh)});
- /* titre façon Congo Festival : lettres blanches puis jaunes + ruban rouge + éclats jaunes */
- var tz=84,TL;for(;tz>=40;tz-=4){cgf(x,tz);TL=wrapC(x,tt,380,.78);if(TL.length<=3&&TL.length*tz*.98<=170)break}
- TL=TL.slice(0,3);var ty=118+tz*.8;TL.forEach(function(l,i){cgt(x,l,330,ty,tz,380,i===TL.length-1?YE:"#fff",SH,"center");ty+=tz*.98});
- var ry=Math.min(ty-tz*.98+tz*.35,330);x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=12;x.shadowOffsetY=5;x.fillStyle=RD;x.beginPath();x.moveTo(110,ry);x.lineTo(575,ry);x.lineTo(555,ry+66);x.lineTo(90,ry+66);x.closePath();x.fill();x.restore();
- cgt(x,"COMPTE À REBOURS",332,ry+48,40,420,"#fff",0,"center");
- function burst(cx,cy,d){x.save();x.translate(cx,cy);x.scale(d,1);x.strokeStyle=YE;x.lineCap="round";[[0,0,46,40,15],[-26,20,10,50,11],[30,-26,60,-4,11]].forEach(function(a){x.lineWidth=a[4];x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a[2],a[3]);x.stroke()});x.restore()}
- burst(70,ry-12,1);burst(592,ry-12,-1);
- /* texte gauche */
- var j=jv,hl=j>1?"PLUS QUE "+j+" JOURS !":j===1?"C'EST DEMAIN !":"C'EST AUJOURD'HUI !",big=j>0?"J-"+j:"JOUR J";
- cgt(x,hl,95,592,58,520,"#fff",SH);cgt(x,big,95,890,330,470,YE,"rgba(8,20,80,.5)");
- var d0=D0(e),dl=d0?d0.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}).toUpperCase()+" · "+d0.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","H"):"";
- if(dl)cgt(x,dl,95,985,44,540,"#fff");
- var pl=[e.venue,e.city].filter(Boolean).join(", ").toUpperCase();cgf(x,38);var PL=wrapC(x,pl,540,.78).slice(0,3);PL.forEach(function(l,i){cgt(x,l,95,1038+i*46,38,540,"#fff")});
- /* bandeau bas + QR code */
- g=x.createLinearGradient(0,1250,0,S);g.addColorStop(0,"#13306f");g.addColorStop(1,"#1b3fae");x.fillStyle=g;x.beginPath();x.moveTo(0,1285);x.quadraticCurveTo(S/2,1235,S,1262);x.lineTo(S,S);x.lineTo(0,S);x.fill();
- x.fillStyle="#fff";rr(x,70,1298,172,172,22);x.fill();
- try{var t=document.createElement("div");new QRCode(t,{text:link(e),width:148,height:148});var qc=t.querySelector("canvas");if(qc)x.drawImage(qc,82,1310,148,148)}catch(z){}
- cgt(x,"BILLETTERIE EN LIGNE",290,1352,62,1150,YE);cgt(x,"SCANNEZ POUR RÉSERVER",290,1440,38,900,"#fff");
- F(x,30,700);x.fillStyle="#8fb4ff";dt(x,"RESTAU DU RIRE TICKETS · BILLETTERIE OFFICIELLE",290,1480,.85);
+function paintJJ(e,jv,im,ro){
+ var W=1200,H=1860,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),g,YE="#ffd51a",RD="#d7191f",BL="#1b45d6",SH="rgba(6,18,90,.55)",seed=7;
+ function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+ function rag(x0,y0,x1,y1,j,st){var p=[],i;for(i=x0;i<x1;i+=st)p.push([i,y0+(rnd()-.5)*2*j]);for(i=y0;i<y1;i+=st)p.push([x1+(rnd()-.5)*2*j,i]);for(i=x1;i>x0;i-=st)p.push([i,y1+(rnd()-.5)*2*j]);for(i=y1;i>y0;i-=st)p.push([x0+(rnd()-.5)*2*j,i]);return p}
+ function poly(p){x.beginPath();p.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath()}
+ function burst(cx,cy,d,z){z=z||1;x.save();x.translate(cx,cy);x.scale(d*z,z);x.strokeStyle=YE;x.lineCap="round";[[0,0,46,40,15],[-26,20,10,50,11],[30,-26,60,-4,11]].forEach(function(a){x.lineWidth=a[4];x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a[2],a[3]);x.stroke()});x.restore()}
+ x.fillStyle="#fff";x.fillRect(0,0,W,H);
+ /* bordures à motifs africains (gauche, droite, haut) */
+ [[CGI.l,0],[CGI.r,W-92]].forEach(function(a){var m=a[0];if(!m)return;var kk=92/m.width,hh=m.height*kk;for(var y=0;y<1720;y+=hh)x.drawImage(m,a[1],y,92,hh)});
+ if(CGI.l){var m=CGI.l,tc=document.createElement("canvas");tc.width=m.height;tc.height=m.width;var tg=tc.getContext("2d");tg.translate(0,m.width);tg.rotate(-Math.PI/2);tg.drawImage(m,0,0);x.drawImage(tc,0,0,W,86)}
+ /* panneau bleu aux bords déchirés */
+ x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=24;x.shadowOffsetY=6;g=x.createRadialGradient(W/2,1000,60,W/2,1000,1000);g.addColorStop(0,"#3470f5");g.addColorStop(1,"#1538b8");x.fillStyle=g;poly(rag(64,50,W-64,1700,12,18));x.fill();x.restore();
+ /* logo */
+ var LG=ICI.logo;x.fillStyle="#fff";rr(x,W/2-150,95,300,118,26);x.fill();
+ if(LG&&LG.width){var lk=Math.min(270/LG.width,92/LG.height);x.drawImage(LG,W/2-LG.width*lk/2,154-LG.height*lk/2,LG.width*lk,LG.height*lk)}else cgt(x,"RESTAU DU RIRE",W/2,170,40,260,BL,0,"center");
+ /* textes en haut, comme Congo Festival */
+ var j=jv,big=j>0?"J-"+j:"JOUR J",hl=j>1?"PLUS QUE "+j+" JOURS !":j===1?"C'EST DEMAIN !":"C'EST AUJOURD'HUI !",tt=String(e.title||"").toUpperCase();if(ro){big=ro.big;hl=ro.head}
+ cgt(x,big,W/2,470,300,760,"#fff",SH,"center");burst(125,330,1);burst(1075,330,-1);
+ var tz=100,TL;for(;tz>=60;tz-=4){cgf(x,tz);TL=wrapC(x,tt,900,.78);if(TL.length<=2)break}if(TL.length>2){for(tz=76;tz>=40;tz-=4){cgf(x,tz);TL=wrapC(x,tt,900,.78);if(TL.length<=3)break}}TL=TL.slice(0,3);
+ var ty=560;TL.forEach(function(l){cgt(x,l,W/2,ty,tz,900,YE,SH,"center");ty+=tz});
+ var ry=ty-tz+34;x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=14;x.shadowOffsetY=6;x.fillStyle=RD;x.beginPath();x.moveTo(320,ry);x.lineTo(920,ry);x.lineTo(890,ry+84);x.lineTo(290,ry+84);x.closePath();x.fill();x.restore();
+ cgt(x,hl,W/2,ry+60,46,500,"#fff",0,"center");
+ var d0=D0(e),dl=d0?d0.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}).toUpperCase()+" · "+d0.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","H"):"",yy=ry+84+72;
+ if(dl){cgt(x,dl,W/2,yy,46,900,"#fff",0,"center");yy+=52}
+ var pl=[e.venue,e.city].filter(Boolean).join(", ").toUpperCase();cgf(x,34);wrapC(x,pl,900,.78).slice(0,2).forEach(function(l){cgt(x,l,W/2,yy,34,900,"#cfe0ff",0,"center");yy+=44});
+ /* affiche de l'événement (en bas) + QR */
+ var px=130,py=1030,bw=452,bh=640;
+ x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=26;x.shadowOffsetY=8;x.fillStyle="#fff";x.fillRect(px-10,py-10,bw+20,bh+20);x.restore();
+ if(im&&im.width){var k=Math.min(bw/im.width,bh/im.height),pw=im.width*k,ph=im.height*k;x.drawImage(im,px+(bw-pw)/2,py+(bh-ph)/2,pw,ph)}else{x.fillStyle="#0e1f5c";x.fillRect(px,py,bw,bh);cgt(x,tt,px+bw/2,py+bh/2,56,bw-60,"#fff",0,"center")}
+ x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=20;x.shadowOffsetY=8;x.fillStyle="#fff";rr(x,650,1120,390,450,28);x.fill();x.restore();
+ try{var t=document.createElement("div");new QRCode(t,{text:link(e),width:310,height:310});var qc=t.querySelector("canvas");if(qc)x.drawImage(qc,690,1150,310,310)}catch(z){}
+ cgt(x,"SCANNEZ POUR RÉSERVER",845,1505,34,340,BL,0,"center");F(x,22,700);x.fillStyle="#555";dt(x,"billetterie officielle",845,1545,1,"center");
+ burst(112,1040,1,.9);burst(1075,1100,-1,.9);
+ /* bande blanche en bas */
+ x.fillStyle="#fff";poly(rag(-10,1712,W+10,H+30,10,16));x.fill();
+ cgt(x,(ro&&ro.foot)||"BILLETTERIE EN LIGNE",W/2,1778,62,1000,BL,0,"center");F(x,30,700);x.fillStyle="#44506f";dt(x,"RESTAU DU RIRE TICKETS · BILLETTERIE OFFICIELLE",W/2,1828,.9,"center");
  return c}
 
+function rkJJ(e,C){var r=C.rank,gl=String(C.gl||"ÉVÉNEMENTS").toUpperCase(),n=C.sold;return{big:r?"N°"+r:(C.kind==="cap"?C.pct+" %":String(n||"BILLETS")),head:r?(r<=3?"N°"+r+" DES VENTES · "+gl:"PARMI LES MEILLEURES VENTES"):"BILLETTERIE OUVERTE",foot:n?(C.kind==="cap"?"≈ "+C.pct+" % DES BILLETS VENDUS":n+" BILLET"+(n>1?"S":"")+" VENDU"+(n>1?"S":"")):"BILLETTERIE EN LIGNE"}}
 function clsOpts(e,C){var gl=String(C.gl||"").toUpperCase();return{head:C.rank?"CLASSEMENT DES VENTES":"BILLETTERIE OUVERTE",big:C.rank?"N°"+C.rank:(C.kind==="cap"?C.pct+" %":String(C.sold)),extra:C.kind==="cap"?"≈ "+C.pct+" % des billets vendus":C.sold+" billet"+(C.sold>1?"s":"")+" vendu"+(C.sold>1?"s":"")}}
 async function flyerImg(e,w){try{await ICP}catch(z){}var im=null;if(w){try{var pu=evPoster(e);if(pu)im=await loadImg(pu)}catch(z){}}return im}
 async function flyerCls(e,C,w){return paintFlyer(e,await flyerImg(e,w),clsOpts(e,C))}
 window.lrrFlyer=async function(e,w){var im=await flyerImg(e,w),j=jDays(e),sd=D0(e),M=["JAN","FÉV","MARS","AVR","MAI","JUIN","JUIL","AOÛT","SEPT","OCT","NOV","DÉC"];
  return paintFlyer(e,im,(j!==null&&j>=0)?jOpts(j):{head:"RÉSERVEZ VOTRE PLACE",big:sd?sd.getDate()+" "+M[sd.getMonth()]:"BILLETS"})};
-window.remPoster=async function(id,jv,st){
+window.remPoster=async function(id,jv,st,mode){var RK=mode==="rk";
  var e=[].concat(typeof MYEV!=="undefined"?MYEV:[],typeof ALLEV!=="undefined"?ALLEV:[],typeof DBEV!=="undefined"?DBEV:[]).find(function(x){return x&&x.id===id});if(!e)return;
  var j=jDays(e);
- if(j!==null&&j<0){alert("Cet événement est déjà passé.");return}
+ if(!RK&&j!==null&&j<0){alert("Cet événement est déjà passé.");return}
  jv=(j===null?0:Math.max(0,j));st="jj";
- try{localStorage.setItem("lrr_jday_"+id,new Date().toDateString())}catch(z){}toast("⏰ Création de l'affiche de rappel…");
+ if(!RK){try{localStorage.setItem("lrr_jday_"+id,new Date().toDateString())}catch(z){}}toast(RK?"🏆 Création de l'affiche de classement…":"⏰ Création de l'affiche de rappel…");
  try{if(!(ORD[id]&&ORD[id].length)&&typeof loadOrders==="function")await loadOrders(id)}catch(z){}
  try{await ensureSold(pool())}catch(z){}
  try{if(!window.__lg)window.__lg=await loadImg(document.getElementById("mainLogo").src)}catch(z){}
  try{await ICP;await CGP}catch(z){}
  var C=compute(e),im=null,pu="";try{pu=evPoster(e)}catch(z){}
  if(pu){try{im=await loadImg(pu)}catch(z){}}
- var c=st==="jj"?paintJJ(e,jv,im):two(function(H){return paintRem(e,jv,C,im,H)}),blob=await toBlob(c);
+ var c=st==="jj"?paintJJ(e,jv,im,RK?rkJJ(e,C):null):two(function(H){return paintRem(e,jv,C,im,H)}),blob=await toBlob(c);
  if(!blob){c=two(function(H){return paintRem(e,jv,C,null,H)});blob=await toBlob(c)}
  if(!blob){alert("Impossible de créer l'affiche.");return}
- var url=URL.createObjectURL(blob),name=(st==="jj"?"jj-":"rappel-")+(jv===0?"jour-j":"j"+jv)+"-"+String(e.title||"evenement").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").slice(0,40)+".png";
+ var url=URL.createObjectURL(blob),name=(RK?"classement-":st==="jj"?"jj-":"rappel-")+(RK?"":(jv===0?"jour-j":"j"+jv)+"-")+String(e.title||"evenement").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").slice(0,40)+".png";
  window._pstF=new File([blob],name,{type:"image/png"});window._pstU=url;window._pstE=e;close();
  var d=document.createElement("div");d.id="pstm";
- d.innerHTML='<div class="pst"><div class="psth"><b>⏰ Affiche de rappel · '+jLab(jv)+'</b><button onclick="pstClose()" aria-label="Fermer">✕</button></div>'
-  +'<img src="'+url+'" alt="Affiche de rappel">'
+ d.innerHTML='<div class="pst"><div class="psth"><b>'+(RK?"🏆 Affiche de classement":"⏰ Affiche de rappel · "+jLab(jv))+'</b><button onclick="pstClose()" aria-label="Fermer">✕</button></div>'
+  +'<img src="'+url+'" alt="Affiche">'
   
-  +'<label>📝 Texte de rappel prêt à publier · <span id="pstwc"></span></label><textarea id="psttx" rows="10" oninput="pstWc()">'+esc(remText(e,jv,C))+'</textarea>'
+  +'<label>📝 Texte prêt à publier · <span id="pstwc"></span></label><textarea id="psttx" rows="10" oninput="pstWc()">'+esc(RK?postText(e,C):remText(e,jv,C))+'</textarea>'
   +'<button class="pstb" onclick="pstCopy()">📋 Copier le texte</button>'
   +'<label>📣 Publier sur</label><div class="pstn">'+NET.map(function(n){return '<button style="background:'+n[2]+'" onclick="pstGo(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>'
-  +'<a class="pstb" download="'+esc(name)+'" href="'+url+'">⬇️ Télécharger l\'affiche (1080 px)</a></div>';
+  +'<a class="pstb" download="'+esc(name)+'" href="'+url+'">⬇️ Télécharger l\'affiche (1200 px)</a></div>';
  d.addEventListener("click",function(ev){if(ev.target===d)close()});document.body.appendChild(d);pstWc()};
 window.remTab=function(){
  var L=(typeof MYEV!=="undefined"?MYEV:[]).filter(function(e){return e.status==="published"});
