@@ -12,7 +12,7 @@ async function img(e){
 self.addEventListener("fetch",e=>{
  const u=new URL(e.request.url);
  if(e.request.method!=="GET")return;
- if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com"){e.respondWith(caches.open("lrr-fonts").then(c=>c.match(e.request).then(m=>{const net=fetch(e.request).then(r=>{if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone());return r}).catch(()=>m);return m||net})));return}
+ if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com"){e.respondWith(caches.open("lrr-fonts").then(async c=>{const m=await c.match(e.request);const net=fetch(e.request).then(r=>{if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone());return r});if(m){net.catch(()=>{});return m}return net}));return}
  if(new URL(e.request.url).pathname.indexOf("/evenement/")>-1)return;
  if(u.hostname.endsWith("supabase.co")){
   if(u.pathname.indexOf("/storage/v1/object/public/")>-1&&!e.request.headers.get("range"))e.respondWith(img(e));
