@@ -3192,7 +3192,7 @@ function evGo(){const T2=evTotals();
  if(Object.keys(T2.amt).length>1){alert("Les billets en FC et en $ se paient séparément : faites deux achats distincts.");return}
  if(isFreeCart())return evFree();
  const f=evForm();if(!f)return;if(EAC.includes(f.customer.pays))return eaOpen(f);
- const _ab=!/^(Congo|Autre pays d'Afrique)/.test((f.customer.pays||"Congo")),_cd=!_ab&&!/^Autre/.test(f.customer.pays||"");CKS={f,cur:(_ab||Object.keys(T2.amt)[0]==="USD")?"USD":"CDF",country:_ab?"XX":"CD",op:null,mm:f.customer.phone||""};ckOpen()}
+ const _ab=!/^(Congo|Autre pays d'Afrique)/.test((f.customer.pays||"Congo")),_cd=!_ab&&!/^Autre/.test(f.customer.pays||"");CKS={f,cur:(_ab||Object.keys(T2.amt)[0]==="USD")?"USD":"CDF",country:_ab?"XX":"CD",op:null,mm:""};ckOpen()}
 function ckOpen(){let d=$("ck");if(!d){d=document.createElement("div");d.id="ck";document.body.appendChild(d)}d.scrollTop=0;ckDraw()}
 function ckNext(i){const c=window.__ckC||[],n=(+i.dataset.i||0)+1;i.dataset.i=n;if(c[n])i.src=c[n];else{i.onerror=null;i.src=$("mainLogo").src}}
 function ckClose(){const d=$("ck");if(d)d.remove()}
@@ -11988,7 +11988,7 @@ window.vtBuy=function(cid){
  sheet('<h2>💳 Voter pour '+E(k.name)+'</h2><p class="sm">'+E(c.title)+' · '+pr+' '+CU+' par vote</p><label>Nombre de votes</label><div id="vt_pk" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">'+PK.map(n=>'<button type="button" class="vtB'+(n===5?'':' d')+'" data-n="'+n+'" onclick="vtPk('+n+')">'+n+'</button>').join("")+'</div><input id="vt_n" type="number" min="1" max="1000" value="5" oninput="vtPk(this.value,1)">'
  +'<div class="vtR" style="border-style:solid;text-align:center;font-size:18px"><b id="vt_tot"></b></div>'
  +'<label>Moyen de paiement</label><select id="vt_op" style="width:100%;padding:11px;border:1.5px solid #dfe8e5;border-radius:12px;margin:4px 0 8px;font:inherit">'+CKOPS.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("")+'<option value="card">Carte bancaire (Visa / Mastercard)</option></select>'
- +'<label>Numéro qui paie (Mobile Money) *</label><input id="vt_mm" type="tel" placeholder="+243..." value="'+E(ph0())+'">'
+ +'<label>Numéro qui paie (Mobile Money) *</label><input id="vt_mm" type="tel" placeholder="Votre numéro, ex : +2438XXXXXXXX" autocomplete="off" value="">'
  +'<label>Votre nom (facultatif)</label><input id="vt_nm" maxlength="60">'
  +'<p class="vtE" id="vt_e"></p><button class="vtB" id="vt_go" style="width:100%" onclick="vtPay()">Payer</button><button class="vtB d" style="width:100%;margin-top:8px" onclick="vtOpen(\''+c.id+'\')">‹ Retour</button>');
  vtPk(5,1)
@@ -12030,6 +12030,8 @@ window.vtNew=function(){
  +'<label>Description</label><textarea id="vn_d" rows="3" placeholder="Règles, prix à gagner…"></textarea>'
  +'<label>Fin des votes (facultatif)</label><input id="vn_e" type="datetime-local">'
  +'<label>💰 Prix d\'un vote (0 = vote gratuit)</label><div style="display:grid;grid-template-columns:2fr 1fr;gap:8px"><input id="vn_p" type="number" min="0" step="any" value="0" placeholder="Ex : 500"><select id="vn_cu" style="padding:11px;border:1.5px solid #dfe8e5;border-radius:12px;margin:4px 0 8px;font:inherit"><option value="FC">FC</option><option value="USD">$</option></select></div><p class="sm">Si le vote est payant, le public achète le nombre de votes qu\'il veut par Mobile Money ou carte, sans limite par jour. Le vote gratuit reste limité par numéro WhatsApp.</p>'
+ +'<h3>📱 Où recevoir l\'argent des votes</h3><div style="display:grid;grid-template-columns:1fr 2fr;gap:8px"><select id="vn_po" style="padding:11px;border:1.5px solid #dfe8e5;border-radius:12px;margin:4px 0 8px;font:inherit">'+(typeof OPS!=="undefined"?OPS:["M-Pesa","Airtel Money","Orange Money","Africell Money"]).map(function(o){return '<option>'+o+'</option>'}).join("")+'</select><input id="vn_pn" type="tel" placeholder="+243... (numéro qui reçoit l\'argent)"></div><p class="sm">Nous reversons ici tout l\'argent des votes payants. Vos votants, eux, saisissent uniquement leur propre numéro au moment de payer. Obligatoire si le vote est payant.</p>'
+ +'<label>Votre WhatsApp *</label><input id="vn_w" type="tel" placeholder="+243...">'
  +'<label>Votes gratuits par numéro WhatsApp et par 24 h</label><input id="vn_m" type="number" min="1" max="20" value="1">'
  +'<h3>👥 Candidats (2 minimum)</h3><div id="vn_c"></div><button class="vtB d" type="button" onclick="vtAddC()">➕ Ajouter un candidat</button>'
  +'<p class="vtE" id="vn_x"></p><button class="vtB" id="vn_s" onclick="vtSave()" style="width:100%;margin-top:6px">✅ PUBLIER LE CONCOURS</button>');
@@ -12042,10 +12044,13 @@ window.vtSave=async function(){
  const rows=[...document.querySelectorAll("#vn_c .vtR")].map(r=>({n:r.querySelector(".cn").value.trim(),b:r.querySelector(".cb").value.trim(),f:r.querySelector(".cf").files[0]})).filter(x=>x.n);
  if(!g("vn_t")||!g("vn_o")){er.textContent="Indiquez le titre et le nom de l'organisateur.";return}
  if(rows.length<2){er.textContent="Ajoutez au moins 2 candidats.";return}
+ if(g("vn_w").replace(/\D/g,"").length<9){er.textContent="Indiquez votre numéro WhatsApp.";return}
+ if((+g("vn_p")||0)>0&&g("vn_pn").replace(/\D/g,"").length<9){er.textContent="Indiquez le numéro Mobile Money qui recevra l'argent des votes.";return}
  b.disabled=true;b.textContent="⏳ Envoi…";
  try{
   const cr=await af(SB+"/rest/v1/contests",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({owner_id:myId(),title:g("vn_t"),organizer_name:g("vn_o"),description:g("vn_d")||null,ends_at:g("vn_e")?new Date(g("vn_e")).toISOString():null,max_per_day:Math.min(20,Math.max(1,+g("vn_m")||1)),vote_price:Math.max(0,+g("vn_p")||0),currency:g("vn_cu")==="USD"?"USD":"FC",status:"open"})});
   if(!cr.ok)throw new Error(await cr.text());const c=(await cr.json())[0];
+ try{const pv=await af(SB+"/rest/v1/contest_private",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({contest_id:String(c.id),owner_id:myId(),pay_op:g("vn_po")||null,pay_number:g("vn_pn")||null,whatsapp:g("vn_w")})});if(!pv.ok)toast("Numéros non enregistrés : lancez vote-concours-numeros.sql dans Supabase")}catch(z){}
   const out=[];for(let i=0;i<rows.length;i++){let path=null;
    if(rows[i].f){try{const bl=await shrink(rows[i].f);path=myId()+"/vote-"+Date.now()+"-"+i+".jpg";const u=await af(SB+"/storage/v1/object/affiches/"+path,{method:"POST",headers:{"Content-Type":"image/jpeg"},body:bl});if(!u.ok)path=null}catch(z){path=null}}
    out.push({contest_id:c.id,name:rows[i].n,bio:rows[i].b||null,photo_path:path,position:i})}
