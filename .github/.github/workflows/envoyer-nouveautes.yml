@@ -1,0 +1,28 @@
+name: Envoyer les nouveautés par e-mail
+
+on:
+  push:
+    branches: [main, master]
+    paths: ["nouveautes.json"]
+  workflow_dispatch:
+    inputs:
+      test_to:
+        description: "Adresse e-mail de TEST (un seul e-mail part, personne d'autre)"
+        required: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer
+        env:
+          NEWS_SECRET: ${{ secrets.NEWS_SECRET }}
+          NEWS_URL: https://ebzctmnlriumujgygnby.supabase.co/functions/v1/send-news
+          TEST_TO: ${{ github.event.inputs.test_to }}
+        run: |
+          payload=$(jq -c --arg t "$TEST_TO" 'if $t == "" then {news: .} else {news: ., test_to: $t} end' nouveautes.json)
+          curl -sS --fail-with-body -X POST "$NEWS_URL" \
+            -H "x-news-secret: $NEWS_SECRET" \
+            -H "content-type: application/json" \
+            -d "$payload"
