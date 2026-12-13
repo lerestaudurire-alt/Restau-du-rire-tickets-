@@ -1,0 +1,48 @@
+{
+  "envoyer": false,
+  "id": "2026-12-13-v180",
+  "sujet": "Nouveautés : l'application fait peau neuve",
+  "titre": "Nouveautés : l'application fait peau neuve",
+  "intro": "Restau du Rire Tickets est plus clair et plus simple à utiliser. Voici ce qui change.",
+  "encadres": [
+    {
+      "label": "Menu",
+      "valeur": "Plus simple"
+    },
+    {
+      "label": "Paramètres",
+      "valeur": "Plus clairs"
+    },
+    {
+      "label": "Mises à jour",
+      "valeur": "Automatiques"
+    }
+  ],
+  "sections": [
+    {
+      "titre": "Disponible dès maintenant",
+      "points": [
+        {
+          "t": "Un menu plus simple.",
+          "d": "Le bouton ☰ en haut ouvre un menu rangé comme sur Facebook : Aide et assistance, Paramètres et confidentialité."
+        },
+        {
+          "t": "Paramètres refaits.",
+          "d": "Une page plus claire, avec des sections, des titres et des icônes."
+        },
+        {
+          "t": "Choisissez votre compte Google.",
+          "d": "En vous reconnectant, vous pouvez maintenant prendre un autre compte."
+        },
+        {
+          "t": "Mises à jour automatiques.",
+          "d": "L'application se met à jour toute seule, sans rien réinstaller."
+        }
+      ]
+    }
+  ],
+  "bouton": {
+    "texte": "Ouvrir l'application",
+    "url": "https://lerestaudurire-alt.github.io/Restau-du-rire-tickets-/"
+  }
+}
