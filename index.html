@@ -12515,10 +12515,12 @@ window.P7T=Object.assign(window.P7T||{},{invq:async function(b){
  q("iv_q").oninput=draw;draw();
  q("iv_l").onclick=async ev=>{const t=ev.target.closest("button[data-a]");if(!t)return;const o=L.find(x=>x.id===t.dataset.i),a=t.dataset.a;
   const mail=async()=>{if(!o.email)return alert("Pas d'e-mail : envoyez par WhatsApp.");
-   try{const url=await card(e,Object.assign({},o,conf(),{status:"approved"}));const r=await fetch(SB+"/functions/v1/send-request-invitation",{method:"POST",headers:H("",{"Content-Type":"application/json"}),body:JSON.stringify({request_id:o.id,image:url.split(",")[1],link:link+"/"+mine(o.name,o.token)})});if(!r.ok)throw new Error((await r.text())||r.status);toast("📨 Invitation envoyée par e-mail")}
+   try{const url=await card(e,Object.assign({},o,conf(),{status:"approved"}));const r=await af(SB+"/functions/v1/send-request-invitation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({request_id:o.id,image:url.split(",")[1],link:link+"/"+mine(o.name,o.token)})});if(!r.ok)throw new Error((await r.text())||r.status);toast("📨 Invitation envoyée par e-mail")}
    catch(x){alert("❌ E-mail non envoyé : "+err(x))}};
   if(a==="mail"){t.disabled=true;await mail();t.disabled=false;return}
-  if(a==="wa"){let p=o.phone.replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);else if(p.startsWith("0"))p="243"+p.slice(1);else if(p.length===9)p="243"+p;window.open("https://wa.me/"+p+"?text="+encodeURIComponent("Bonjour "+o.name+", votre invitation pour « "+e.title+" » est validée. Téléchargez-la ici : "+link+"/"+mine(o.name,o.token)));return}
+  const wa=()=>{let p=o.phone.replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);else if(p.startsWith("0"))p="243"+p.slice(1);else if(p.length===9)p="243"+p;window.open("https://wa.me/"+p+"?text="+encodeURIComponent("Bonjour "+o.name+", votre invitation pour « "+e.title+" » est validée. Téléchargez-la ici : "+link+"/"+mine(o.name,o.token)))};
+  if(a==="wa"){wa();return}
+  if(a==="approved")wa();
   if(a==="del"&&!confirm("Supprimer la demande de "+o.name+" ?"))return;
   try{await api("invitation_requests?id=eq."+o.id,a==="del"?{method:"DELETE",headers:{Prefer:"return=representation"}}:{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:a})});if(a==="approved")await mail();again()}catch(x){alert("❌ "+err(x))}}}});
 })();
