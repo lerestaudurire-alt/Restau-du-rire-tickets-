@@ -12426,13 +12426,20 @@ const err=x=>/invitation_|inv_|schema cache|does not exist/i.test(String(x&&x.me
 async function rpc(n,a){const r=await fetch(SB+"/rest/v1/rpc/"+n,{method:"POST",headers:H("",{"Content-Type":"application/json"}),body:JSON.stringify(a)}),d=await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&d.message)||"Erreur "+r.status);return d}
 const img=src=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
 const when=e=>{try{return fmtRange(e)}catch(x){return""}};
+function spot(x,W,H){const d=x.getImageData(0,0,W,H).data,ink=(i,j)=>{const p=(j*W+i)*4;return d[p]*.3+d[p+1]*.59+d[p+2]*.11<225};
+ const clear=(a,b,y)=>{for(let k=5;k<=9;k++)for(let i=a;i<=b;i++)if(ink(i,y-k)||ink(i,y+k))return false;return true};
+ for(let y=10;y<H-10;y++){let n=0,a=0,z=0,i=0;while(i<W){if(!ink(i,y)){i++;continue}let j=i;while(j<W&&ink(j,y))j++;
+   if(j-i<=7&&clear(i,j-1,y)){if(n&&i-z>14){if(n>=25&&z-a>=220)return{x:a,y,w:z-a};n=0}if(!n)a=i;n++;z=j}i=j}
+  if(n>=25&&z-a>=220)return{x:a,y,w:z-a}}
+ return null}
 async function card(e,g){
  const c=document.createElement("canvas");c.width=1080;c.height=1500;const x=c.getContext("2d");
  let p="";try{p=evPoster(e)}catch(z){}const bg=await img(p),ph=await img(g.photo);
  const own=await img(g.design);
- if(own){c.height=Math.round(1080*own.height/own.width);const H0=c.height;x.drawImage(own,0,0,1080,H0);x.textAlign="center";
+ if(own){c.height=Math.round(1080*own.height/own.width);const H0=c.height;x.drawImage(own,0,0,1080,H0);const L=spot(x,1080,H0);x.textAlign="center";
   if(g.with_photo&&ph){const cy=H0*(g.py==null?35:g.py)/100,r=170,k=Math.max(2*r/ph.width,2*r/ph.height);x.save();x.beginPath();x.arc(540,cy,r,0,7);x.clip();x.drawImage(ph,540-ph.width*k/2,cy-ph.height*k/2,ph.width*k,ph.height*k);x.restore()}
-  let f=72;do{x.font="900 "+f+"px system-ui,sans-serif";f-=2}while(x.measureText(g.name).width>940&&f>24);x.fillStyle=g.color||"#ffffff";x.fillText(g.name,540,H0*(g.ny==null?60:g.ny)/100,940);
+  if(L){let s=34;do{x.font="italic 700 "+s+"px Georgia,serif";s-=2}while(x.measureText(g.name).width>L.w-16&&s>16);x.textAlign="left";x.fillStyle="#111111";x.fillText(g.name,L.x+8,L.y-6,L.w-16);return finish(H0)}
+   let f=72;do{x.font="900 "+f+"px system-ui,sans-serif";f-=2}while(x.measureText(g.name).width>940&&f>24);x.fillStyle=g.color||"#ffffff";x.fillText(g.name,540,H0*(g.ny==null?60:g.ny)/100,940);
   return finish(H0)}
  x.fillStyle="#0e2f2b";x.fillRect(0,0,1080,1500);
  if(bg){const s=Math.max(1080/bg.width,1500/bg.height);x.globalAlpha=.22;x.drawImage(bg,(1080-bg.width*s)/2,(1500-bg.height*s)/2,bg.width*s,bg.height*s);x.globalAlpha=1}
@@ -12454,34 +12461,42 @@ async function card(e,g){
 function shell(html){let d=q("invq");if(!d){d=document.createElement("div");d.id="invq";d.style.cssText="position:fixed;inset:0;z-index:99990;overflow:auto;background:#f3f6f5;color:#10201e;padding:16px";document.body.appendChild(d)}d.innerHTML='<div style="max-width:440px;margin:0 auto 60px">'+html+"</div>"}
 const BTN="display:block;width:100%;box-sizing:border-box;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#0e2f2b;color:#fff;font-weight:800;text-align:center;text-decoration:none";
 const fld=(id,l,t,m)=>`<label style="display:block;margin-top:12px;font-weight:700">${l}<input id="${id}" type="${t||"text"}" maxlength="${m||80}" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border:1px solid #cdd8d6;border-radius:10px;background:#fff;color:#000;font-size:16px"></label>`;
+const slug=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"invitation";
+const ABC="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",UU=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+/* clé personnelle écrite en lettres seulement */
+const pack=t=>{if(!UU.test(t))return t;let n=BigInt("0x"+t.replace(/-/g,"")),o="";while(n){o=ABC[Number(n%52n)]+o;n/=52n}return o};
+const unpack=k=>{if(!/^[a-z]{18,23}$/i.test(k))return k;let n=0n;for(const c of k)n=n*52n+BigInt(ABC.indexOf(c));const x=n.toString(16).padStart(32,"0");return[x.slice(0,8),x.slice(8,12),x.slice(12,16),x.slice(16,20),x.slice(20)].join("-")};
+const mine=(name,t)=>slug(name)+"_"+pack(t);
+async function findId(v){if(UU.test(v))return v;const r=await fetch(SB+"/rest/v1/events?select=id,title&limit=1000",{headers:H("",{})}),l=await r.json(),f=r.ok&&l.filter(o=>slug(o.title)===v).pop();if(!f)throw new Error("Événement introuvable.");return f.id}
 async function event(id){const r=await fetch(SB+"/rest/v1/events?id=eq."+encodeURIComponent(id)+"&select=*",{headers:H("",{})}),l=await r.json();if(!r.ok||!l[0])throw new Error("Événement introuvable.");return l[0]}
 async function page(){
  const m=location.hash.match(/^#demande\/([\w-]+)(?:\/([\w-]+))?/);
  if(!m){const d=q("invq");if(d)d.remove();return}
- const eid=m[1],key="lrr_invq_"+eid;let tk=m[2]||"";try{tk=tk||localStorage.getItem(key)||""}catch(z){}
  shell("<p>⏳ Chargement…</p>");
- try{const e=await event(eid);
+ try{const eid=await findId(m[1]),key="lrr_invq_"+eid;let tk=m[2]?unpack(m[2].split("_").pop()):"";try{tk=tk||localStorage.getItem(key)||""}catch(z){}
+  const e=await event(eid),EV_=slug(e.title);
   if(tk){const g=await rpc("inv_status",{p_token:tk});
    if(g&&g.event_id===eid){const url=await card(e,g);
-    shell(`<h2>${LAB[g.status]}</h2><img alt="Votre invitation" src="${url}" style="width:100%;border-radius:14px">${g.status==="approved"?`<a style="${BTN}" download="invitation.jpg" href="${url}">Télécharger mon invitation</a>`:`<button style="${BTN}" id="iq_re">Actualiser</button>`}<button style="${BTN};background:#fff;color:#0e2f2b" id="iq_new">Faire une autre demande</button>`);
+    shell(`<h2>${LAB[g.status]}</h2><img alt="Votre invitation" src="${url}" style="width:100%;border-radius:14px">${g.status==="approved"?`<a style="${BTN}" download="invitation.jpg" href="${url}">Télécharger mon invitation</a><p style="text-align:center">Sur iPhone, vous pouvez aussi appuyer longuement sur l'image pour l'enregistrer.</p>`:`<button style="${BTN}" id="iq_re">Actualiser</button>`}<button style="${BTN};background:#fff;color:#0e2f2b" id="iq_new">Faire une autre demande</button>`);
     if(q("iq_re"))q("iq_re").onclick=page;
-    q("iq_new").onclick=()=>{try{localStorage.removeItem(key)}catch(z){}history.replaceState(null,"",base()+eid);page()};return}}
+    q("iq_new").onclick=()=>{try{localStorage.removeItem(key)}catch(z){}history.replaceState(null,"",base()+EV_);page()};return}}
   const F=await rpc("inv_form",{p_event:eid})||{};
-  shell(`<h2>${h(e.title)}</h2><p>${h(when(e))}<br>${h([e.venue,e.city].filter(Boolean).join(", "))}</p><p>Remplissez vos informations. L'organisateur valide ensuite votre invitation.</p>${fld("iq_n","Nom complet *")}${fld("iq_j","Fonction")}${fld("iq_o","Organisation")}${fld("iq_m","E-mail","email",120)}${fld("iq_p","Téléphone (WhatsApp) *","tel",20)}${F.with_photo?'<label style="display:block;margin-top:12px;font-weight:700">Photo (facultative)<input id="iq_f" type="file" accept="image/*" style="display:block;margin-top:6px"></label>':""}<button style="${BTN}" id="iq_go">Envoyer ma demande</button><p style="font-size:13px">Vos informations servent uniquement à établir votre invitation et sont transmises à l'organisateur.</p>`);
+  if(F.is_open===false){shell(`<h2>${h(e.title)}</h2><p>Les demandes d'invitation sont fermées pour le moment.</p>`);return}
+  shell(`<h2>${h(e.title)}</h2><p>${h(when(e))}<br>${h([e.venue,e.city].filter(Boolean).join(", "))}</p><p>Remplissez vos informations. L'organisateur valide ensuite votre invitation.</p>${fld("iq_n","Nom complet *")}${fld("iq_m","E-mail *","email",120)}${fld("iq_p","Téléphone (WhatsApp) *","tel",20)}${F.with_photo?'<label style="display:block;margin-top:12px;font-weight:700">Photo (facultative)<input id="iq_f" type="file" accept="image/*" style="display:block;margin-top:6px"></label>':""}<button style="${BTN}" id="iq_go">Envoyer ma demande</button><p style="font-size:13px">Vos informations servent uniquement à établir votre invitation et sont transmises à l'organisateur.</p>`);
   q("iq_go").onclick=async function(){const v=i=>q(i).value.trim();
-   if(v("iq_n").length<3||v("iq_p").replace(/\D/g,"").length<9)return alert("Entrez votre nom complet et votre numéro WhatsApp.");
+   if(v("iq_n").length<3||v("iq_p").replace(/\D/g,"").length<9||!/^\S+@\S+\.\S+$/.test(v("iq_m")))return alert("Entrez votre nom complet, votre e-mail et votre numéro WhatsApp.");
    this.disabled=true;this.textContent="⏳ Envoi…";
    try{let photo=null;const f=q("iq_f")&&q("iq_f").files[0];
     if(f){const u=URL.createObjectURL(f),i=await img(u);URL.revokeObjectURL(u);if(!i)throw new Error("Photo illisible.");const s=Math.min(1,500/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.75)}
-    const t=await rpc("inv_submit",{p_event:eid,p_name:v("iq_n"),p_job:v("iq_j"),p_org:v("iq_o"),p_email:v("iq_m"),p_phone:v("iq_p"),p_photo:photo});
-    try{localStorage.setItem(key,t)}catch(z){}history.replaceState(null,"",base()+eid+"/"+t);page()}
+    const t=await rpc("inv_submit",{p_event:eid,p_name:v("iq_n"),p_job:"",p_org:"",p_email:v("iq_m"),p_phone:v("iq_p"),p_photo:photo});
+    try{localStorage.setItem(key,t)}catch(z){}history.replaceState(null,"",base()+EV_+"/"+mine(v("iq_n"),t));page()}
    catch(x){alert("❌ "+err(x));this.disabled=false;this.textContent="Envoyer ma demande"}}
  }catch(x){shell("<p>❌ "+h(err(x))+"</p>")}}
 addEventListener("hashchange",page);page();
 
 /* ---------- Dashboard organisateur ---------- */
 window.P7T=Object.assign(window.P7T||{},{invq:async function(b){
- const e=window.p5Ev(),eid=String(window.p5Cur()),link=base()+eid;let L,open,F={};
+ const e=window.p5Ev(),eid=String(window.p5Cur()),link=base()+slug(e.title);let L,open,F={};
  try{L=await api("invitation_requests?event_id=eq."+eid+"&select=*&order=created_at.desc&limit=1000");const f=await api("invitation_forms?event_id=eq."+eid+"&select=*");F=f[0]||{};open=!!F.is_open}
  catch(x){b.innerHTML='<p class="sm">⚠️ '+h(err(x))+"</p>";return}
  const n=s=>L.filter(o=>o.status===s).length;
@@ -12496,12 +12511,16 @@ window.P7T=Object.assign(window.P7T||{},{invq:async function(b){
  q("iv_open").onclick=async()=>{try{await api("invitation_forms?on_conflict=event_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({event_id:eid,is_open:!open})});again()}catch(x){alert("❌ "+err(x))}};
  q("iv_copy").onclick=()=>navigator.clipboard.writeText(link).then(()=>toast("Lien copié")).catch(()=>prompt("Copiez ce lien :",link));
  const draw=()=>{const s=q("iv_q").value.toLowerCase(),l=L.filter(o=>[o.name,o.phone,o.org].join(" ").toLowerCase().includes(s));
-  q("iv_l").innerHTML=l.map(o=>`<div class="p5cd"><b>${h(o.name)}</b><small>${h([o.job,o.org,o.phone,o.email].filter(Boolean).join(", "))}<br>${LAB[o.status]}</small>${o.photo?`<img alt="" src="${h(o.photo)}" style="width:70px;height:70px;object-fit:cover;border-radius:50%">`:""}${o.status!=="approved"?`<button class="p4b" data-i="${o.id}" data-a="approved">Valider</button>`:`<button class="p4b" data-i="${o.id}" data-a="wa">Envoyer sur WhatsApp</button>`}${o.status!=="refused"?`<button class="p4b o" data-i="${o.id}" data-a="refused">Refuser</button>`:""}<button class="p4b o" data-i="${o.id}" data-a="del">Supprimer</button></div>`).join("")||'<p class="sm">Aucune demande. Ouvrez les demandes puis partagez le lien.</p>'};
+  q("iv_l").innerHTML=l.map(o=>`<div class="p5cd"><b>${h(o.name)}</b><small>${h([o.job,o.org,o.phone,o.email].filter(Boolean).join(", "))}<br>${LAB[o.status]}</small>${o.photo?`<img alt="" src="${h(o.photo)}" style="width:70px;height:70px;object-fit:cover;border-radius:50%">`:""}${o.status!=="approved"?`<button class="p4b" data-i="${o.id}" data-a="approved">Valider</button>`:`<button class="p4b" data-i="${o.id}" data-a="wa">Envoyer sur WhatsApp</button><button class="p4b" data-i="${o.id}" data-a="mail">Envoyer par e-mail</button>`}${o.status!=="refused"?`<button class="p4b o" data-i="${o.id}" data-a="refused">Refuser</button>`:""}<button class="p4b o" data-i="${o.id}" data-a="del">Supprimer</button></div>`).join("")||'<p class="sm">Aucune demande. Ouvrez les demandes puis partagez le lien.</p>'};
  q("iv_q").oninput=draw;draw();
  q("iv_l").onclick=async ev=>{const t=ev.target.closest("button[data-a]");if(!t)return;const o=L.find(x=>x.id===t.dataset.i),a=t.dataset.a;
-  if(a==="wa"){let p=o.phone.replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);else if(p.startsWith("0"))p="243"+p.slice(1);else if(p.length===9)p="243"+p;window.open("https://wa.me/"+p+"?text="+encodeURIComponent("Bonjour "+o.name+", votre invitation pour « "+e.title+" » est validée. Téléchargez-la ici : "+link+"/"+o.token));return}
+  const mail=async()=>{if(!o.email)return alert("Pas d'e-mail : envoyez par WhatsApp.");
+   try{const url=await card(e,Object.assign({},o,conf(),{status:"approved"}));const r=await fetch(SB+"/functions/v1/send-request-invitation",{method:"POST",headers:H("",{"Content-Type":"application/json"}),body:JSON.stringify({request_id:o.id,image:url.split(",")[1],link:link+"/"+mine(o.name,o.token)})});if(!r.ok)throw new Error((await r.text())||r.status);toast("📨 Invitation envoyée par e-mail")}
+   catch(x){alert("❌ E-mail non envoyé : "+err(x))}};
+  if(a==="mail"){t.disabled=true;await mail();t.disabled=false;return}
+  if(a==="wa"){let p=o.phone.replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);else if(p.startsWith("0"))p="243"+p.slice(1);else if(p.length===9)p="243"+p;window.open("https://wa.me/"+p+"?text="+encodeURIComponent("Bonjour "+o.name+", votre invitation pour « "+e.title+" » est validée. Téléchargez-la ici : "+link+"/"+mine(o.name,o.token)));return}
   if(a==="del"&&!confirm("Supprimer la demande de "+o.name+" ?"))return;
-  try{await api("invitation_requests?id=eq."+o.id,a==="del"?{method:"DELETE",headers:{Prefer:"return=representation"}}:{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:a})});again()}catch(x){alert("❌ "+err(x))}}}});
+  try{await api("invitation_requests?id=eq."+o.id,a==="del"?{method:"DELETE",headers:{Prefer:"return=representation"}}:{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:a})});if(a==="approved")await mail();again()}catch(x){alert("❌ "+err(x))}}}});
 })();
 </script>
 </body></html>
