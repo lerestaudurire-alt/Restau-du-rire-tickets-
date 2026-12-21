@@ -3063,7 +3063,7 @@ function odbSec(t,b){
 function odbPro(px){px=px||"";const L=(MYEV||[]).filter(e=>e.status==="published"||e.status==="pending");if(!L.length)return`<div class="odpro"><h3 class="odh3">⚙️ Outils pro</h3><p class="odsm">Aucun événement sur le compte <b>${esc(myEmail()||"connecté")}</b>. Connectez-vous avec l'adresse e-mail utilisée pour créer votre événement : les 10 outils (rappels, parrainage, tirage, sponsors, billets…) apparaîtront ici.</p></div>`;
  const B=odbTools();
  return `<div class="odpro"><h3 class="odh3">⚙️ Outils pro</h3>${L.length>1?`<select id="odpe${px}" class="odpe">${L.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join("")}</select>`:`<input type="hidden" id="odpe${px}" value="${L[0].id}">`}<div class="odpg">${B.map(b=>`<button class="odpb" onclick="odbPro2('${b[2]}','${px}')"><i>${b[0]}</i><span>${b[1]}</span></button>`).join("")}</div></div>`}
-function odbTools(){return [["🧑‍💼","Billets en espèces pour les vendeurs","paper"],["🚪","Entrée / scanner","door"],["🏪","Caisse à la porte","pos"],["💰","Remise de caisse","cash"],["🧾","Journal des ventes","ventes"],["📊","Statistiques","stat"],...(role==="admin"?[["🔥","Dernière minute","tix"],["🚫","Publicités sponsorisées (supprimer)","adsx"]]:[]),["✨","Options des billets (badges, groupe, avantages)","tkx"],["🎁","Packs (2 billets pour moins cher)","packs"],["🏷️","Codes promo","promo"],["🤝","Ambassadeurs","amb"],["🎁","Invités","inv"],["📺","Direct","live"],["📣","Annonce","news"],["📣","Message groupé","msg"],["💬","Rappels WhatsApp","rem"],["📍","Position GPS","geo"],["🏆","Meilleurs vendeurs","lead"],["🎰","Tirage au sort","draw"],["🎯","Défi / question / devinette","chal"],["🎁","Parrainage","ref"],["🎫","Pass saison","pass"],["🏷️","Sponsors & plan d'accès","spons"],["🍽️","Commandes nourriture & boissons","food"],["🎁","Billets cadeaux","gift"],["📢","Annulation","ann"]]}
+function odbTools(){return [["💌","Invitations en ligne (sans QR)","invq"],["🧑‍💼","Billets en espèces pour les vendeurs","paper"],["🚪","Entrée / scanner","door"],["🏪","Caisse à la porte","pos"],["💰","Remise de caisse","cash"],["🧾","Journal des ventes","ventes"],["📊","Statistiques","stat"],...(role==="admin"?[["🔥","Dernière minute","tix"],["🚫","Publicités sponsorisées (supprimer)","adsx"]]:[]),["✨","Options des billets (badges, groupe, avantages)","tkx"],["🎁","Packs (2 billets pour moins cher)","packs"],["🏷️","Codes promo","promo"],["🤝","Ambassadeurs","amb"],["🎁","Invités","inv"],["📺","Direct","live"],["📣","Annonce","news"],["📣","Message groupé","msg"],["💬","Rappels WhatsApp","rem"],["📍","Position GPS","geo"],["🏆","Meilleurs vendeurs","lead"],["🎰","Tirage au sort","draw"],["🎯","Défi / question / devinette","chal"],["🎁","Parrainage","ref"],["🎫","Pass saison","pass"],["🏷️","Sponsors & plan d'accès","spons"],["🍽️","Commandes nourriture & boissons","food"],["🎁","Billets cadeaux","gift"],["📢","Annulation","ann"]]}
 window.odbMenu=function(){const m=$("odmenu");if(m){m.remove();return}const t=document.querySelector("#odb .odt")||document.querySelector(".odw .odt");if(!t)return;t.insertAdjacentHTML("afterend",`<div id="odmenu" class="odpro" style="margin:0 0 14px"><h3 class="odh3">☰ Outils pro &amp; gestion pro</h3><div class="odpg">${odbTools().map(b=>`<button class="odpb" onclick="odbMenu();odbPro2('${b[2]}','')"><i>${b[0]}</i><span>${b[1]}</span></button>`).join("")}</div></div>`)};
 function odbPro2(tab,px){const eid=($("odpe"+(px||""))||{}).value||((MYEV||[])[0]||{}).id,e=(MYEV||[]).find(x=>x.id===eid);if(!e)return;
  if(tab==="gift"){odbClose();location.hash="#event/"+evUrlKey(e);setTimeout(()=>toast("🎁 Sur le formulaire d'achat, cochez « C'est un cadeau »"),1200);return}
@@ -4113,7 +4113,7 @@ window.p5Copy=copy;
 const _myobs=new MutationObserver(()=>{const m=$("myev");if(!m||$("p5gp"))return;const b=m.querySelector('button[onclick="odbOpen()"]');if(b&&0)b.insertAdjacentHTML("afterend","")});
 const _mv=$("myev");if(_mv)_myobs.observe(_mv,{childList:true,subtree:true});
 let CUR="",TAB="door";
-const TABS=[["tix","🎟️ Billets & stock"],["tkx","✨ Options billets"],["packs","🎁 Packs"],["promo","🏷️ Codes promo"],["door","🚪 Entrée"],["amb","🤝 Ambassadeurs"],["inv","🎁 Invités"],["invo","✉️ Invitation"],["inst","📆 Versements"],["live","📺 Direct"],["news","📣 Annonce"],["ventes","🧾 Journal des ventes"],["msg","📣 Message groupé"],["geo","📍 Position GPS"],["comm","💼 Commissions"],["stat","📊 Stats"],["rem","Rappels"],["lead","🏆 Meilleurs vendeurs"],["draw","🎰 Tirage au sort"],["chal","🎯 Défi pour spectateurs"],["ref","🎁 Parrainage"],["pass","🎫 Pass saison"],["spons","🏷️ Sponsors & accès"],["food","🍽️ Commandes en salle"],["svid","🎬 Vidéos sponsorisées"],["adsx","🚫 Pubs sponsorisées"],["paper","🧑‍💼 Vendeurs"],["pos","🏪 Caisse porte"],["cash","💰 Remise de caisse"],["ann","📢 Annulation"]];
+const TABS=[["tix","🎟️ Billets & stock"],["tkx","✨ Options billets"],["packs","🎁 Packs"],["promo","🏷️ Codes promo"],["door","🚪 Entrée"],["amb","🤝 Ambassadeurs"],["inv","🎁 Invités"],["invo","✉️ Invitation"],["invq","💌 Invitations sans QR"],["inst","📆 Versements"],["live","📺 Direct"],["news","📣 Annonce"],["ventes","🧾 Journal des ventes"],["msg","📣 Message groupé"],["geo","📍 Position GPS"],["comm","💼 Commissions"],["stat","📊 Stats"],["rem","Rappels"],["lead","🏆 Meilleurs vendeurs"],["draw","🎰 Tirage au sort"],["chal","🎯 Défi pour spectateurs"],["ref","🎁 Parrainage"],["pass","🎫 Pass saison"],["spons","🏷️ Sponsors & accès"],["food","🍽️ Commandes en salle"],["svid","🎬 Vidéos sponsorisées"],["adsx","🚫 Pubs sponsorisées"],["paper","🧑‍💼 Vendeurs"],["pos","🏪 Caisse porte"],["cash","💰 Remise de caisse"],["ann","📢 Annulation"]];
 window.p5Manage=async function(tab,eid){if(typeof tab==="string"&&TABS.some(t=>t[0]===tab))TAB=tab;if(typeof eid==="string"&&eid)CUR=eid;let ov=$("p5m");if(!ov){ov=document.createElement("div");ov.id="p5m";ov.className="p5ov";document.body.appendChild(ov)}ov.style.zIndex=window.ODB?"10000":"";ov.style.display="block";document.body.style.overflow="hidden";
  if(!MYEV||!MYEV.length){try{await loadMine()}catch(x){}}
  const L=(MYEV||[]).filter(e=>e.status==="published"||e.status==="pending");
@@ -12415,6 +12415,93 @@ html.dk .su .su-n{background:#f5b800;color:#111}
  dl();scan();
  try{new MutationObserver(function(){scan()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
  document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("button,.btn")){document.querySelectorAll('input[type="tel"]').forEach(function(i){sv(i.value)});dl()}},true);
+})();
+</script>
+<script id="lrr-invq">/* Invitations en ligne SANS QR : formulaire public (#demande/ID) + validation dans le Dashboard */
+(function(){
+const q=s=>document.getElementById(s),h=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LAB={pending:"En attente de validation",approved:"Validée",refused:"Refusée"};
+const base=()=>location.origin+location.pathname+"#demande/";
+const err=x=>/invitation_|inv_|schema cache|does not exist/i.test(String(x&&x.message))&&/find|exist|schema/i.test(String(x&&x.message))?"Lancez d'abord le fichier invitations-sans-qr.sql dans Supabase (SQL Editor).":String(x&&x.message||x);
+async function rpc(n,a){const r=await fetch(SB+"/rest/v1/rpc/"+n,{method:"POST",headers:H("",{"Content-Type":"application/json"}),body:JSON.stringify(a)}),d=await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&d.message)||"Erreur "+r.status);return d}
+const img=src=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+const when=e=>{try{return fmtRange(e)}catch(x){return""}};
+async function card(e,g){
+ const c=document.createElement("canvas");c.width=1080;c.height=1500;const x=c.getContext("2d");
+ let p="";try{p=evPoster(e)}catch(z){}const bg=await img(p),ph=await img(g.photo);
+ const own=await img(g.design);
+ if(own){c.height=Math.round(1080*own.height/own.width);const H0=c.height;x.drawImage(own,0,0,1080,H0);x.textAlign="center";
+  if(g.with_photo&&ph){const cy=H0*(g.py==null?35:g.py)/100,r=170,k=Math.max(2*r/ph.width,2*r/ph.height);x.save();x.beginPath();x.arc(540,cy,r,0,7);x.clip();x.drawImage(ph,540-ph.width*k/2,cy-ph.height*k/2,ph.width*k,ph.height*k);x.restore()}
+  let f=72;do{x.font="900 "+f+"px system-ui,sans-serif";f-=2}while(x.measureText(g.name).width>940&&f>24);x.fillStyle=g.color||"#ffffff";x.fillText(g.name,540,H0*(g.ny==null?60:g.ny)/100,940);
+  return finish(H0)}
+ x.fillStyle="#0e2f2b";x.fillRect(0,0,1080,1500);
+ if(bg){const s=Math.max(1080/bg.width,1500/bg.height);x.globalAlpha=.22;x.drawImage(bg,(1080-bg.width*s)/2,(1500-bg.height*s)/2,bg.width*s,bg.height*s);x.globalAlpha=1}
+ x.textAlign="center";
+ const txt=(t,y,size,col,w)=>{t=String(t||"");let s=size;do{x.font=(w||800)+" "+s+"px system-ui,sans-serif";s-=2}while(x.measureText(t).width>980&&s>20);x.fillStyle=col;x.fillText(t,540,y,980)};
+ txt("INVITATION",150,72,"#f5b800",900);txt(e.title,240,58,"#fff");
+ x.save();x.beginPath();x.arc(540,570,240,0,7);x.clip();x.fillStyle="#071b18";x.fillRect(300,330,480,480);
+ if(ph){const s=Math.max(480/ph.width,480/ph.height);x.drawImage(ph,540-ph.width*s/2,570-ph.height*s/2,ph.width*s,ph.height*s)}
+ else txt(g.name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase(),625,160,"#f5b800",900);
+ x.restore();x.strokeStyle="#f5b800";x.lineWidth=10;x.beginPath();x.arc(540,570,240,0,7);x.stroke();
+ txt(g.name,920,76,"#fff",900);txt([g.job,g.org].filter(Boolean).join(", "),990,38,"#cfe3df",500);
+ txt(when(e),1130,44,"#f5b800");txt([e.venue,e.city].filter(Boolean).join(", "),1200,40,"#fff",600);
+ txt("Invitation personnelle et non cessible",1380,30,"#cfe3df",500);txt("Restau du Rire Tickets",1430,30,"#f5b800");
+ return finish(1500);
+ function finish(H0){if(g.status!=="approved"){x.save();x.translate(540,H0*.48);x.rotate(-.45);x.fillStyle="rgba(0,0,0,.82)";x.fillRect(-800,-65,1600,130);x.fillStyle="#fff";x.font="900 62px system-ui,sans-serif";x.fillText(g.status==="refused"?"NON VALIDÉE":"EN ATTENTE DE VALIDATION",0,22);x.restore()}
+ return c.toDataURL("image/jpeg",.9)}}
+
+/* ---------- Page publique ---------- */
+function shell(html){let d=q("invq");if(!d){d=document.createElement("div");d.id="invq";d.style.cssText="position:fixed;inset:0;z-index:99990;overflow:auto;background:#f3f6f5;color:#10201e;padding:16px";document.body.appendChild(d)}d.innerHTML='<div style="max-width:440px;margin:0 auto 60px">'+html+"</div>"}
+const BTN="display:block;width:100%;box-sizing:border-box;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#0e2f2b;color:#fff;font-weight:800;text-align:center;text-decoration:none";
+const fld=(id,l,t,m)=>`<label style="display:block;margin-top:12px;font-weight:700">${l}<input id="${id}" type="${t||"text"}" maxlength="${m||80}" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border:1px solid #cdd8d6;border-radius:10px;background:#fff;color:#000;font-size:16px"></label>`;
+async function event(id){const r=await fetch(SB+"/rest/v1/events?id=eq."+encodeURIComponent(id)+"&select=*",{headers:H("",{})}),l=await r.json();if(!r.ok||!l[0])throw new Error("Événement introuvable.");return l[0]}
+async function page(){
+ const m=location.hash.match(/^#demande\/([\w-]+)(?:\/([\w-]+))?/);
+ if(!m){const d=q("invq");if(d)d.remove();return}
+ const eid=m[1],key="lrr_invq_"+eid;let tk=m[2]||"";try{tk=tk||localStorage.getItem(key)||""}catch(z){}
+ shell("<p>⏳ Chargement…</p>");
+ try{const e=await event(eid);
+  if(tk){const g=await rpc("inv_status",{p_token:tk});
+   if(g&&g.event_id===eid){const url=await card(e,g);
+    shell(`<h2>${LAB[g.status]}</h2><img alt="Votre invitation" src="${url}" style="width:100%;border-radius:14px">${g.status==="approved"?`<a style="${BTN}" download="invitation.jpg" href="${url}">Télécharger mon invitation</a>`:`<button style="${BTN}" id="iq_re">Actualiser</button>`}<button style="${BTN};background:#fff;color:#0e2f2b" id="iq_new">Faire une autre demande</button>`);
+    if(q("iq_re"))q("iq_re").onclick=page;
+    q("iq_new").onclick=()=>{try{localStorage.removeItem(key)}catch(z){}history.replaceState(null,"",base()+eid);page()};return}}
+  const F=await rpc("inv_form",{p_event:eid})||{};
+  shell(`<h2>${h(e.title)}</h2><p>${h(when(e))}<br>${h([e.venue,e.city].filter(Boolean).join(", "))}</p><p>Remplissez vos informations. L'organisateur valide ensuite votre invitation.</p>${fld("iq_n","Nom complet *")}${fld("iq_j","Fonction")}${fld("iq_o","Organisation")}${fld("iq_m","E-mail","email",120)}${fld("iq_p","Téléphone (WhatsApp) *","tel",20)}${F.with_photo?'<label style="display:block;margin-top:12px;font-weight:700">Photo (facultative)<input id="iq_f" type="file" accept="image/*" style="display:block;margin-top:6px"></label>':""}<button style="${BTN}" id="iq_go">Envoyer ma demande</button><p style="font-size:13px">Vos informations servent uniquement à établir votre invitation et sont transmises à l'organisateur.</p>`);
+  q("iq_go").onclick=async function(){const v=i=>q(i).value.trim();
+   if(v("iq_n").length<3||v("iq_p").replace(/\D/g,"").length<9)return alert("Entrez votre nom complet et votre numéro WhatsApp.");
+   this.disabled=true;this.textContent="⏳ Envoi…";
+   try{let photo=null;const f=q("iq_f")&&q("iq_f").files[0];
+    if(f){const u=URL.createObjectURL(f),i=await img(u);URL.revokeObjectURL(u);if(!i)throw new Error("Photo illisible.");const s=Math.min(1,500/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.75)}
+    const t=await rpc("inv_submit",{p_event:eid,p_name:v("iq_n"),p_job:v("iq_j"),p_org:v("iq_o"),p_email:v("iq_m"),p_phone:v("iq_p"),p_photo:photo});
+    try{localStorage.setItem(key,t)}catch(z){}history.replaceState(null,"",base()+eid+"/"+t);page()}
+   catch(x){alert("❌ "+err(x));this.disabled=false;this.textContent="Envoyer ma demande"}}
+ }catch(x){shell("<p>❌ "+h(err(x))+"</p>")}}
+addEventListener("hashchange",page);page();
+
+/* ---------- Dashboard organisateur ---------- */
+window.P7T=Object.assign(window.P7T||{},{invq:async function(b){
+ const e=window.p5Ev(),eid=String(window.p5Cur()),link=base()+eid;let L,open,F={};
+ try{L=await api("invitation_requests?event_id=eq."+eid+"&select=*&order=created_at.desc&limit=1000");const f=await api("invitation_forms?event_id=eq."+eid+"&select=*");F=f[0]||{};open=!!F.is_open}
+ catch(x){b.innerHTML='<p class="sm">⚠️ '+h(err(x))+"</p>";return}
+ const n=s=>L.filter(o=>o.status===s).length;
+ b.innerHTML=`<div class="p5cd"><b>💌 Invitations en ligne (sans QR)</b><small>${open?"Le formulaire est ouvert.":"Le formulaire est fermé."}</small><button class="p4b" id="iv_open">${open?"Fermer les demandes":"Ouvrir les demandes"}</button><button class="p4b o" id="iv_copy">Copier le lien d'invitation</button></div><div class="p5cd"><b>Votre invitation</b><small>Ajoutez l'image de votre invitation, sans nom. Le nom de chaque invité sera écrit dessus.</small><input id="iv_d" type="file" accept="image/*"><label class="sm">Hauteur du nom</label><input id="iv_ny" type="range" min="5" max="95" value="${F.ny==null?60:F.ny}"><label class="sm">Couleur du nom</label><input id="iv_c" type="color" value="${h(F.color||"#ffffff")}"><label class="sm" style="display:flex;gap:8px;align-items:center"><input id="iv_wp" type="checkbox" style="width:auto" ${F.with_photo?"checked":""}> Cette invitation prévoit une photo</label><label class="sm">Hauteur de la photo</label><input id="iv_py" type="range" min="10" max="90" value="${F.py==null?35:F.py}"><img id="iv_pv" alt="Aperçu" style="width:100%;border-radius:10px;margin:8px 0"><button class="p4b" id="iv_save">Enregistrer mon invitation</button></div><p class="sm">${n("pending")} en attente, ${n("approved")} validées, ${n("refused")} refusées</p><input id="iv_q" placeholder="Rechercher un nom, un numéro, une organisation"><div id="iv_l"></div>`;
+ const again=()=>window.p5Tab("invq");
+ let design=F.design||null,seq=0;
+ const conf=()=>({design,ny:+q("iv_ny").value,py:+q("iv_py").value,color:q("iv_c").value,with_photo:q("iv_wp").checked});
+ const prev=async()=>{const k=++seq,u=await card(e,Object.assign({name:"Nom de l'invité",status:"approved",photo:null},conf()));if(k===seq&&q("iv_pv"))q("iv_pv").src=u};
+ ["iv_ny","iv_py","iv_c","iv_wp"].forEach(i=>q(i).onchange=prev);prev();
+ q("iv_d").onchange=async()=>{const f=q("iv_d").files[0];if(!f)return;const u=URL.createObjectURL(f),i=await img(u);URL.revokeObjectURL(u);if(!i)return alert("Image illisible. Choisissez une image JPG ou PNG.");const k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);design=c.toDataURL("image/jpeg",.82);prev()};
+ q("iv_save").onclick=async()=>{try{await api("invitation_forms?on_conflict=event_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify(Object.assign({event_id:eid},conf()))});toast("Invitation enregistrée")}catch(x){alert("❌ "+err(x))}};
+ q("iv_open").onclick=async()=>{try{await api("invitation_forms?on_conflict=event_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({event_id:eid,is_open:!open})});again()}catch(x){alert("❌ "+err(x))}};
+ q("iv_copy").onclick=()=>navigator.clipboard.writeText(link).then(()=>toast("Lien copié")).catch(()=>prompt("Copiez ce lien :",link));
+ const draw=()=>{const s=q("iv_q").value.toLowerCase(),l=L.filter(o=>[o.name,o.phone,o.org].join(" ").toLowerCase().includes(s));
+  q("iv_l").innerHTML=l.map(o=>`<div class="p5cd"><b>${h(o.name)}</b><small>${h([o.job,o.org,o.phone,o.email].filter(Boolean).join(", "))}<br>${LAB[o.status]}</small>${o.photo?`<img alt="" src="${h(o.photo)}" style="width:70px;height:70px;object-fit:cover;border-radius:50%">`:""}${o.status!=="approved"?`<button class="p4b" data-i="${o.id}" data-a="approved">Valider</button>`:`<button class="p4b" data-i="${o.id}" data-a="wa">Envoyer sur WhatsApp</button>`}${o.status!=="refused"?`<button class="p4b o" data-i="${o.id}" data-a="refused">Refuser</button>`:""}<button class="p4b o" data-i="${o.id}" data-a="del">Supprimer</button></div>`).join("")||'<p class="sm">Aucune demande. Ouvrez les demandes puis partagez le lien.</p>'};
+ q("iv_q").oninput=draw;draw();
+ q("iv_l").onclick=async ev=>{const t=ev.target.closest("button[data-a]");if(!t)return;const o=L.find(x=>x.id===t.dataset.i),a=t.dataset.a;
+  if(a==="wa"){let p=o.phone.replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);else if(p.startsWith("0"))p="243"+p.slice(1);else if(p.length===9)p="243"+p;window.open("https://wa.me/"+p+"?text="+encodeURIComponent("Bonjour "+o.name+", votre invitation pour « "+e.title+" » est validée. Téléchargez-la ici : "+link+"/"+o.token));return}
+  if(a==="del"&&!confirm("Supprimer la demande de "+o.name+" ?"))return;
+  try{await api("invitation_requests?id=eq."+o.id,a==="del"?{method:"DELETE",headers:{Prefer:"return=representation"}}:{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:a})});again()}catch(x){alert("❌ "+err(x))}}}});
 })();
 </script>
 </body></html>
